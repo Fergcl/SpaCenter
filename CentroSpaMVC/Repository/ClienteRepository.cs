@@ -1,5 +1,6 @@
 ﻿using CentroSpaMVC.Models;
 using Microsoft.Data.SqlClient;
+using static System.Runtime.InteropServices.JavaScript.JSType;
 
 namespace CentroSpaMVC.Repository
 {
@@ -81,6 +82,24 @@ namespace CentroSpaMVC.Repository
 
             connection.Open();
 
+            command.Parameters.AddWithValue("@nombre", cliente.Nombre);
+            command.Parameters.AddWithValue("@telefono", cliente.Telefono);
+            command.Parameters.AddWithValue("@email", cliente.Email);
+
+            command.ExecuteNonQuery();
+        }
+
+        public void Update(Cliente cliente)
+        {
+            string sql = "UPDATE Clientes SET Nombre = @nombre, Telefono = @telefono, Email = @email WHERE id = @id";
+
+            using SqlConnection connection = new SqlConnection(_cadenaConexion);
+
+            using SqlCommand command = new SqlCommand(sql, connection);
+
+            connection.Open();
+
+            command.Parameters.AddWithValue("@id", cliente.Id);
             command.Parameters.AddWithValue("@nombre", cliente.Nombre);
             command.Parameters.AddWithValue("@telefono", cliente.Telefono);
             command.Parameters.AddWithValue("@email", cliente.Email);

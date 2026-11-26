@@ -61,5 +61,40 @@ namespace CentroSpaMVC.Controllers
 
             return RedirectToAction(nameof(Index)); //así avisa si se cambia el nombre del método
         }
+
+        [HttpGet]
+        public IActionResult Edit(int id)
+        {
+            Cliente? cliente = _clienteRepository.GetClienteById(id);
+
+            if (cliente is null)
+            {
+                return NotFound();
+            }
+
+            return View(cliente);
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public IActionResult Edit(Cliente cliente)
+        {
+            if (!ModelState.IsValid)
+            {
+                return View(cliente);
+            }
+
+            try
+            {
+                _clienteRepository.Update(cliente);
+            }
+            catch (SqlException ex) when (ex.Number == 2627)
+            {
+                ModelState.AddModelError(nameof(Cliente.Email), "Ya existe otro cliente con ese email.");
+                return View(cliente);
+            }
+
+            return RedirectToAction(nameof(Index));
+        }
     }
 }

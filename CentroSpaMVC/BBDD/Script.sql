@@ -80,3 +80,7 @@ VALUES
     ('Ana Romero Díaz',      '656789012', 'ana.romero@email.com'),
     ('David Navarro Gil',    '667890123', 'david.navarro@email.com');
 GO
+
+-- 8. Insertar reserva
+INSERT INTO Reservas (ClienteId, ExperienciaId, Fecha, Hora, NumeroPersonas)
+VALUES (2, 1, '2026-12-15', '10:00', 2);

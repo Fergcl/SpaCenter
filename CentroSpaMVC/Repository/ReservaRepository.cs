@@ -32,13 +32,13 @@ namespace CentroSpaMVC.Repository
                 Reserva reserva = new Reserva
                 {
                     //Ninguno puede ser null
-                    Id = (int)reader["Id"],
-                    ClienteId = (int)reader["ClienteId"],
-                    ExperienciaId = (int)reader["ExperienciaId"],
-                    Fecha = (DateOnly)reader["Fecha"],
-                    Hora = (TimeOnly)reader["Hora"],
-                    NumeroPersonas = (int)reader["NumeroPersonas"],
-                    Estado = (string)reader["Estado"],
+                    Id = reader.GetInt32(reader.GetOrdinal("Id")),
+                    ClienteId = reader.GetInt32(reader.GetOrdinal("ClienteId")),
+                    ExperienciaId = reader.GetInt32(reader.GetOrdinal("ExperienciaId")),
+                    Fecha = DateOnly.FromDateTime(reader.GetDateTime(reader.GetOrdinal("Fecha"))),
+                    Hora = TimeOnly.FromTimeSpan(reader.GetTimeSpan(reader.GetOrdinal("Hora"))),
+                    NumeroPersonas = reader.GetInt32(reader.GetOrdinal("NumeroPersonas")),
+                    Estado = reader.GetString(reader.GetOrdinal("NumeroPersonas")),
                 };
                 listaReservas.Add(reserva);
             }

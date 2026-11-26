@@ -19,5 +19,18 @@ namespace CentroSpaMVC.Controllers
             List<Reserva> listaReservas = _reservaRepository.GetReservas();
             return View(listaReservas);
         }
+
+        //Detalle de una experiencia
+        [HttpGet]
+        public IActionResult Details(int id)
+        {
+            Reserva? reserva = _reservaRepository.GetReservaById(id);
+            if (reserva is null)
+            {
+                return NotFound();
+            }
+
+            return View(reserva);
+        }
     }
 }

@@ -17,7 +17,15 @@ namespace CentroSpaMVC.Repository
         {
             List<Reserva> listaReservas = new();
 
-            string sql = "SELECT Id, ClienteId, ExperienciaId, Fecha, Hora, NumeroPersonas, Estado FROM Reservas";
+            string sql = """
+                SELECT r.Id, r.ClienteId, c.Nombre AS NombreCliente,
+                       r.ExperienciaId, e.Nombre AS NombreExperiencia,
+                       r.Fecha, r.Hora, r.NumeroPersonas, r.Estado
+                FROM Reservas r
+                INNER JOIN Clientes c     ON r.ClienteId = c.Id
+                INNER JOIN Experiencias e ON r.ExperienciaId = e.Id
+                ORDER BY r.Fecha, r.Hora
+                """;
 
             using SqlConnection connection = new SqlConnection(_cadenaConexion);
 
@@ -31,10 +39,19 @@ namespace CentroSpaMVC.Repository
             {
                 Reserva reserva = new Reserva
                 {
-                    //Ninguno puede ser null
                     Id = reader.GetInt32(reader.GetOrdinal("Id")),
                     ClienteId = reader.GetInt32(reader.GetOrdinal("ClienteId")),
+                    Cliente = new Cliente
+                    {
+                        Id = reader.GetInt32(reader.GetOrdinal("ClienteId")),
+                        Nombre = reader.GetString(reader.GetOrdinal("NombreCliente")),
+                    },
                     ExperienciaId = reader.GetInt32(reader.GetOrdinal("ExperienciaId")),
+                    Experiencia = new Experiencia
+                    {
+                        Id = reader.GetInt32(reader.GetOrdinal("ExperienciaId")),
+                        Nombre = reader.GetString(reader.GetOrdinal("NombreExperiencia")),
+                    },
                     Fecha = DateOnly.FromDateTime(reader.GetDateTime(reader.GetOrdinal("Fecha"))),
                     Hora = TimeOnly.FromTimeSpan(reader.GetTimeSpan(reader.GetOrdinal("Hora"))),
                     NumeroPersonas = reader.GetInt32(reader.GetOrdinal("NumeroPersonas")),

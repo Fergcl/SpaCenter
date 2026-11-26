@@ -1,0 +1,28 @@
+﻿@model Experiencia
+
+@{
+    ViewData["Title"] = $"Editar experiencia con Id: {Model.Id}";
+}
+
+<h1>Editar Experiencia</h1>
+
+
+<form method="post" asp-action="Edit">
+
+    <div asp-validation-summary="ModelOnly" class="text-danger">
+        @* Errores generales (no de un campo concreto)*@
+    </div>
+
+    <input type="hidden" asp-for="Id" /> @* El id se envía como campo oculto *@
+
+    <partial name="_FormExperiencia" />
+
+    <button type="submit" class="btn btn-primary">Guardar</button>
+
+</form>
+
+<a asp-action="Index" class="btn btn-secondary">Volver al listado</a>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

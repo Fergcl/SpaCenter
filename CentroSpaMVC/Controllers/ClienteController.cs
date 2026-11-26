@@ -11,7 +11,7 @@ namespace CentroSpaMVC.Controllers
 
         public ClienteController(ClienteRepository clienteRepository)
         {
-            _clienteRepository = clienteRepository!;
+            _clienteRepository = clienteRepository;
         }
 
         [HttpGet]
@@ -25,13 +25,13 @@ namespace CentroSpaMVC.Controllers
         [HttpGet]
         public IActionResult Details(int id)
         {
-            Cliente? clientePorId = _clienteRepository.GetClienteById(id);
-            if (clientePorId is null)
+            Cliente? cliente = _clienteRepository.GetClienteById(id);
+            if (cliente is null)
             {
                 return NotFound();
             }
 
-            return View(clientePorId);
+            return View(cliente);
         }
 
         [HttpGet]

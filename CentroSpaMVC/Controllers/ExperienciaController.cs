@@ -14,6 +14,7 @@ namespace CentroSpaMVC.Controllers
             _experienciaRepository = experienciaRepository;
         }
 
+        //Listado de reservas. Index por defecto. Desde aquí, se realizan las demás acciones con botones.
         [HttpGet]
         public IActionResult Index()
         {
@@ -22,6 +23,7 @@ namespace CentroSpaMVC.Controllers
             return View(listaExperiencias);
         }
 
+        //Detalle de una experiencia
         [HttpGet]
         public IActionResult Details(int id)
         {
@@ -34,6 +36,7 @@ namespace CentroSpaMVC.Controllers
             return View(experiencia);
         }
 
+        //Crear una experiencia
         [HttpGet]
         public IActionResult Create()
         {
@@ -54,6 +57,7 @@ namespace CentroSpaMVC.Controllers
             return RedirectToAction(nameof(Index)); //así avisa si se cambia el nombre del método
         }
 
+        //Editar una experiencia
         [HttpGet]
         public IActionResult Edit(int id)
         {
@@ -89,6 +93,7 @@ namespace CentroSpaMVC.Controllers
             return RedirectToAction(nameof(Index));
         }
 
+        //Eliminar una experiencia
         [HttpGet]
         public IActionResult Delete(int id)
         {

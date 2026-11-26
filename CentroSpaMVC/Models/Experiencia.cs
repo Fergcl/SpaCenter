@@ -16,6 +16,7 @@ namespace CentroSpaMVC.Models
         public string? Descripcion { get; set; } //Puede ser null
 
         [Required]
+        [Range(1, int.MaxValue, ErrorMessage = "La duración debe ser mayor que 0.")]
         public int Duracion { get; set; }
 
         [Required]

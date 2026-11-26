@@ -3,3 +3,18 @@
 @{
     ViewData["Title"] = "Crear cliente";
 }
+<h1>Crear Cliente</h1>
+
+
+    <form method="post" asp-action="Create">
+    <div asp-validation-summary="ModelOnly" class="text-danger">
+        @* Errores generales (no de un campo concreto), p. ej. email duplicado *@
+        </div>
+        <partial name="_FormCliente" />
+        <button type="submit" class="btn btn-primary">Crear</button>
+    </form>
+    <a asp-action="Index" class="btn btn-secondary">Volver al listado</a>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

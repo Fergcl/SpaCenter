@@ -1,6 +1,7 @@
 ﻿using CentroSpaMVC.Models;
 using CentroSpaMVC.Repository;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.Data.SqlClient;
 
 namespace CentroSpaMVC.Controllers
 {
@@ -47,8 +48,16 @@ namespace CentroSpaMVC.Controllers
             {
                 return View(cliente); //si no es valido, vuelve al formulario con los datos que tenía
             }
-
-            _clienteRepository.Insert(cliente);
+            //Caprutrar el error de que el email es unique
+            try
+            {
+                _clienteRepository.Insert(cliente);
+            }
+            catch (SqlException ex) when (ex.Number == 2627)
+            {
+                ModelState.AddModelError(nameof(Cliente.Email), "Ya existe un cliente con ese email.");
+                return View(cliente);
+            }
 
             return RedirectToAction(nameof(Index)); //así avisa si se cambia el nombre del método
         }

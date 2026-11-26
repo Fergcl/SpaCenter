@@ -38,7 +38,7 @@ namespace CentroSpaMVC.Repository
                     Fecha = DateOnly.FromDateTime(reader.GetDateTime(reader.GetOrdinal("Fecha"))),
                     Hora = TimeOnly.FromTimeSpan(reader.GetTimeSpan(reader.GetOrdinal("Hora"))),
                     NumeroPersonas = reader.GetInt32(reader.GetOrdinal("NumeroPersonas")),
-                    Estado = reader.GetString(reader.GetOrdinal("NumeroPersonas")),
+                    Estado = reader.GetString(reader.GetOrdinal("Estado")),
                 };
                 listaReservas.Add(reserva);
             }

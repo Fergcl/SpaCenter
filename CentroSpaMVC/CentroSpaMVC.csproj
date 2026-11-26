@@ -8,7 +8,6 @@
 
   <ItemGroup>
     <Folder Include="BBDD\" />
-    <Folder Include="Views\Experiencia\" />
     <Folder Include="wwwroot\images\" />
   </ItemGroup>
 

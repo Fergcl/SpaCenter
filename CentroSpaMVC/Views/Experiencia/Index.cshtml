@@ -1,0 +1,48 @@
+﻿@model List<Experiencia>
+
+@{
+    ViewData["Title"] = "Experiencias";
+}
+
+<h1>Listado de experiencias</h1>
+
+<a class="btn btn-primary mb-3" asp-action="Create">Nueva experiencia</a>
+
+@if (!Model.Any())
+{
+    <p>No hay experiencias</p>
+}
+else
+{
+    <table class="table table-hover">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Nombre</th>
+                <th>Descripción</th>
+                <th>Duración</th>
+                <th>Precio</th>
+                <th>Máximo de personas</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var experiencia in Model)
+            {
+                <tr>
+                    <td>@experiencia.Id</td>
+                    <td>@experiencia.Nombre</td>
+                    <td>@experiencia.Descripcion</td>
+                    <td>@experiencia.Duracion</td>
+                    <td>@experiencia.Precio</td>
+                    <td>@experiencia.NumeroMaximoPersonas</td>
+                    <td>
+                        <a class="btn btn-success btn-sm" asp-action="Details" asp-route-id="@experiencia.Id">Ver detalle</a>
+                        <a class="btn btn-warning btn-sm" asp-action="Edit" asp-route-id="@experiencia.Id">Editar</a>
+                        <a class="btn btn-danger btn-sm" asp-action="Delete" asp-route-id="@experiencia.Id">Eliminar</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

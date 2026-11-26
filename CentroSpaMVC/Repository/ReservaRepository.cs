@@ -115,7 +115,7 @@ namespace CentroSpaMVC.Repository
 
         public void Insert(Reserva reserva)
         {
-            string sql = "INSERT INTO Experiencias (ClienteId, ExperienciaId, Fecha, Hora, NumeroPersonas, Estado) VALUES (@clienteId, @experienciaId, @fecha, @hora, @numeroPersonas, @estado)";
+            string sql = "INSERT INTO Reservas (ClienteId, ExperienciaId, Fecha, Hora, NumeroPersonas, Estado) VALUES (@clienteId, @experienciaId, @fecha, @hora, @numeroPersonas, @estado)";
 
             using SqlConnection connection = new SqlConnection(_cadenaConexion);
 

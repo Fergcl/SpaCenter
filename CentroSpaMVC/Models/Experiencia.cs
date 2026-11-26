@@ -20,6 +20,7 @@ namespace CentroSpaMVC.Models
         public int Duracion { get; set; }
 
         [Required]
+        [Range(1, int.MaxValue, ErrorMessage = "El precio debe ser mayor que 0.")]
         [Column(TypeName = "decimal(10,2)")]
         public decimal Precio { get; set; }
 

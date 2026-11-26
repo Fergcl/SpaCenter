@@ -112,5 +112,25 @@ namespace CentroSpaMVC.Repository
             }
             return null;
         }
+
+        public void Insert(Reserva reserva)
+        {
+            string sql = "INSERT INTO Experiencias (ClienteId, ExperienciaId, Fecha, Hora, NumeroPersonas, Estado) VALUES (@clienteId, @experienciaId, @fecha, @hora, @numeroPersonas, @estado)";
+
+            using SqlConnection connection = new SqlConnection(_cadenaConexion);
+
+            using SqlCommand command = new SqlCommand(sql, connection);
+
+            command.Parameters.AddWithValue("@clienteId", reserva.ClienteId);
+            command.Parameters.AddWithValue("@experienciaId", reserva.ExperienciaId);
+            command.Parameters.AddWithValue("@fecha", reserva.Fecha);
+            command.Parameters.AddWithValue("@hora", reserva.Hora);
+            command.Parameters.AddWithValue("@numeroPersonas", reserva.NumeroPersonas);
+            command.Parameters.AddWithValue("@estado", reserva.Estado);
+
+            connection.Open();
+
+            command.ExecuteNonQuery();
+        }
     }
 }

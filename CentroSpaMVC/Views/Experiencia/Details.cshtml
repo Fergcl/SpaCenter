@@ -1,0 +1,32 @@
+﻿@model Experiencia
+
+@{
+    ViewData["Title"] = $"Experiencia {Model.Nombre}";
+}
+
+<h1>Cliente ID: @Model.Id</h1>
+
+<div class="card shadow-sm card-detalle"> @* card-detalle es una clase creada propia en site.css *@
+    <div class="card-header">
+        <h4 class="mb-0">@Model.Nombre</h4>
+    </div>
+    <div class="card-body">
+        <dl class="row mb-0">
+            <dt class="col-sm-4">Nombre</dt>
+            <dd class="col-sm-8">@Model.Nombre</dd>
+            <dt class="col-sm-4">Descripción</dt>
+            <dd class="col-sm-8">@Model.Descripcion</dd>
+            <dt class="col-sm-4">Duración</dt>
+            <dd class="col-sm-8">@Model.Duracion</dd>
+            <dt class="col-sm-4">Precio</dt>
+            <dd class="col-sm-8">@Model.Precio €</dd>
+            <dt class="col-sm-4">Máximo de personas</dt>
+            <dd class="col-sm-8">@Model.NumeroMaximoPersonas</dd>
+        </dl>
+    </div>
+    <div class="card-footer">
+        <a class="btn btn-warning" asp-action="Edit" asp-route-id="@Model.Id">Editar</a>
+        <a class="btn btn-danger" asp-action="Delete" asp-route-id="@Model.Id">Eliminar</a>
+        <a class="btn btn-secondary" asp-action="Index">Volver al listado</a>
+    </div>
+</div>

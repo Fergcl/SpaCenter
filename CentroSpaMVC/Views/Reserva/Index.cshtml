@@ -20,9 +20,7 @@ else
 				<th>Hora</th>
 				<th>Numero de personas</th>
 				<th>Estado</th>
-				<th>Detalle</th>
-				<th>Editar</th>
-				<th>Eliminar</th>
+				<th>Acciones</th>
 			</tr>
 		</thead>
 		<tbody>
@@ -36,6 +34,11 @@ else
 					<td>@reserva.Hora</td>
 					<td>@reserva.NumeroPersonas</td>
 					<td>@reserva.Estado</td>
+					<td>
+						<a class="btn btn-success btn-sm" asp-action="Details" asp-route-id="@reserva.Id">Ver detalle</a>
+						<a class="btn btn-warning btn-sm" asp-action="Edit" asp-route-id="@reserva.Id">Editar</a>
+						<a class="btn btn-danger btn-sm" asp-action="Delete" asp-route-id="@reserva.Id">Eliminar</a>
+					</td>
 				</tr>
 			}
 		</tbody>

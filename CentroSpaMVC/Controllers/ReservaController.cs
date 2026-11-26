@@ -3,6 +3,7 @@ using CentroSpaMVC.Models.ViewModels;
 using CentroSpaMVC.Repository;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
+using Microsoft.Data.SqlClient;
 
 namespace CentroSpaMVC.Controllers
 {
@@ -55,5 +56,20 @@ namespace CentroSpaMVC.Controllers
             CargarListas(vm);
             return View(vm);
         }
+
+        [HttpPost]
+        public IActionResult Create(ReservaFormViewModel vm)
+        {
+            if (!ModelState.IsValid)
+            {
+                CargarListas(vm);
+                return View(vm);
+            }
+
+            _reservaRepository.Insert(vm.Reserva);
+            
+            return RedirectToAction(nameof(Index)); //así avisa si se cambia el nombre del método
+        }
+    
     }
 }

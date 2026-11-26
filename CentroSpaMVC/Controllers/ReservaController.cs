@@ -58,6 +58,7 @@ namespace CentroSpaMVC.Controllers
         }
 
         [HttpPost]
+        [ValidateAntiForgeryToken]
         public IActionResult Create(ReservaFormViewModel vm)
         {
             if (!ModelState.IsValid)

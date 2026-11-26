@@ -96,5 +96,37 @@ namespace CentroSpaMVC.Controllers
 
             return RedirectToAction(nameof(Index));
         }
+
+        [HttpGet]
+        public IActionResult Delete(int id)
+        {
+            Cliente? cliente = _clienteRepository.GetClienteById(id);
+
+            if (cliente is null)
+            {
+                return NotFound();
+            }
+
+            return View(cliente);
+        }
+
+        [HttpPost, ActionName("Delete")]
+        [ValidateAntiForgeryToken]
+        public IActionResult DeleteConfirmed(int id)
+        {
+            try
+            {
+                _clienteRepository.Delete(id);
+            }
+            catch (SqlException ex) when (ex.Number == 547)
+            {
+                Cliente? cliente = _clienteRepository.GetClienteById(id);
+                ModelState.AddModelError("", "No se puede eliminar: el cliente tiene reservas asociadas.");
+                return View("Delete", cliente);
+            }
+
+            return RedirectToAction(nameof(Index));
+        }
+
     }
 }

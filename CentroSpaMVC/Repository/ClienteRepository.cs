@@ -50,9 +50,9 @@ namespace CentroSpaMVC.Repository
 
             using SqlCommand command = new SqlCommand(sql, connection);
 
-            connection.Open();
-
             command.Parameters.AddWithValue("@id", id);
+
+            connection.Open();
 
             using SqlDataReader reader = command.ExecuteReader();
 
@@ -80,11 +80,11 @@ namespace CentroSpaMVC.Repository
 
             using SqlCommand command = new SqlCommand(sql, connection);
 
-            connection.Open();
-
             command.Parameters.AddWithValue("@nombre", cliente.Nombre);
             command.Parameters.AddWithValue("@telefono", cliente.Telefono);
             command.Parameters.AddWithValue("@email", cliente.Email);
+
+            connection.Open();
 
             command.ExecuteNonQuery();
         }
@@ -97,13 +97,26 @@ namespace CentroSpaMVC.Repository
 
             using SqlCommand command = new SqlCommand(sql, connection);
 
-            connection.Open();
-
             command.Parameters.AddWithValue("@id", cliente.Id);
             command.Parameters.AddWithValue("@nombre", cliente.Nombre);
             command.Parameters.AddWithValue("@telefono", cliente.Telefono);
             command.Parameters.AddWithValue("@email", cliente.Email);
 
+            connection.Open();
+
+            command.ExecuteNonQuery();
+        }
+
+        public void Delete(int id)
+        {
+            string sql = "DELETE FROM Clientes WHERE Id = @id";
+
+            using SqlConnection connection = new SqlConnection(_cadenaConexion);
+            using SqlCommand command = new SqlCommand(sql, connection);
+
+            command.Parameters.AddWithValue("@id", id);
+
+            connection.Open();
             command.ExecuteNonQuery();
         }
     }

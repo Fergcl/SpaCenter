@@ -28,7 +28,7 @@ CREATE TABLE Experiencias (
     Precio DECIMAL(10, 2) NOT NULL,
     NumeroMaximoPersonas INT NOT NULL,
     CONSTRAINT PK_Experiencias PRIMARY KEY (Id),
-    CONSTRAINT CK_Experiencias_Duracion CHECK (Duracion > 0),
+    CONSTRAINT CK_Experiencias_Duracion CHECK (Duracion > 0), --Comprobación en la BBDD por si alguien se salta la validación en la app--
     CONSTRAINT CK_Experiencias_Precio CHECK (Precio >= 0),
     CONSTRAINT CK_Experiencias_MaxPersonas CHECK (NumeroMaximoPersonas > 0)
 );

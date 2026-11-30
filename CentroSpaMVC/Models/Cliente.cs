@@ -13,6 +13,7 @@ namespace CentroSpaMVC.Models
         public string Nombre { get; set; }
 
         [Required]
+
         [StringLength(15)]
         public string Telefono { get; set; }
 

@@ -37,13 +37,9 @@ namespace CentroSpaMVC.Controllers
                 return NotFound();
             }
 
-            ExperienciaDetalleViewModel vm = new()
-            {
-                Experiencia = experiencia,
-                Reservas = _reservaRepository.GetReservasPorExperiencia(id)
-            };
+            experiencia.Reservas = _reservaRepository.GetReservasPorExperiencia(id);
 
-            return View(vm);
+            return View(experiencia);
         }
 
         //Crear una experiencia

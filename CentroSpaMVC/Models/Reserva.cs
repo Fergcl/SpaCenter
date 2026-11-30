@@ -29,7 +29,7 @@ namespace CentroSpaMVC.Models
 
         //Objetos que lo componen
 
-        [ForeignKey(nameof(ClienteId))]
+        [ForeignKey(nameof(ClienteId))] //Solo para EF. Le indicaría que el cliente es el que indica Cliente id)
         public Cliente? Cliente { get; set; }
 
         [ForeignKey(nameof(ExperienciaId))]

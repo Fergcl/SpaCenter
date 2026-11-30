@@ -5,7 +5,7 @@ namespace CentroSpaMVC.Models
 {
     public class Experiencia
     {
-        [Required]
+        [Required] //Es un int nunca es null, es 0 por defecto. Sobran.
         public int Id { get; set; }
 
         [Required]
@@ -20,11 +20,12 @@ namespace CentroSpaMVC.Models
         public int Duracion { get; set; }
 
         [Required]
-        [Range(1, int.MaxValue, ErrorMessage = "El precio debe ser mayor que 0.")]
+        [Range(0, int.MaxValue, ErrorMessage = "El precio debe ser 0 o mayor que 0.")]
         [Column(TypeName = "decimal(10,2)")]
         public decimal Precio { get; set; }
 
         [Required]
+        [Range(1, int.MaxValue, ErrorMessage = "El número de personas ha de ser mínimo 1.")]
         public int NumeroMaximoPersonas { get; set; }
 
         //1 experiencia varias reservas

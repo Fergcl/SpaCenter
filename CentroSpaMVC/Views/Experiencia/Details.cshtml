@@ -1,27 +1,27 @@
-﻿@model ExperienciaDetalleViewModel
+﻿@model Experiencia
 
 @{
-    ViewData["Title"] = Model.Experiencia.Nombre;
+    ViewData["Title"] = Model.Nombre;
 }
 
-<h1>@Model.Experiencia.Nombre</h1>
+<h1>@Model.Nombre</h1>
 
 <div class="card shadow-sm card-detalle mb-4">
     <div class="card-body">
         <dl class="row mb-0">
             <dt class="col-sm-4">Descripción</dt>
-            <dd class="col-sm-8">@(Model.Experiencia.Descripcion ?? "Sin descripción")</dd>
+            <dd class="col-sm-8">@(Model.Descripcion ?? "Sin descripción")</dd>
             <dt class="col-sm-4">Duración</dt>
-            <dd class="col-sm-8">@Model.Experiencia.Duracion min</dd>
+            <dd class="col-sm-8">@Model.Duracion min</dd>
             <dt class="col-sm-4">Precio</dt>
-            <dd class="col-sm-8">@Model.Experiencia.Precio.ToString("0.00") €</dd>
+            <dd class="col-sm-8">@Model.Precio.ToString("0.00") €</dd>
             <dt class="col-sm-4">Máximo de personas</dt>
-            <dd class="col-sm-8">@Model.Experiencia.NumeroMaximoPersonas</dd>
+            <dd class="col-sm-8">@Model.NumeroMaximoPersonas</dd>
         </dl>
     </div>
     <div class="card-footer">
-        <a class="btn btn-warning" asp-action="Edit" asp-route-id="@Model.Experiencia.Id">Editar</a>
-        <a class="btn btn-danger" asp-action="Delete" asp-route-id="@Model.Experiencia.Id">Eliminar</a>
+        <a class="btn btn-warning" asp-action="Edit" asp-route-id="@Model.Id">Editar</a>
+        <a class="btn btn-danger" asp-action="Delete" asp-route-id="@Model.Id">Eliminar</a>
         <a class="btn btn-secondary" asp-action="Index">Volver al listado</a>
     </div>
 </div>

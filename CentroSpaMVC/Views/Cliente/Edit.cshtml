@@ -1,27 +1,23 @@
 ﻿@model Cliente
 
 @{
-    ViewData["Title"] = $"Editar cliente con Id: {Model.Id}";
+    ViewData["Title"] = $"Editar {Model.Nombre}";
 }
 
-<h1>Editar Cliente</h1>
+<h1>Editar cliente</h1>
 
+<form asp-action="Edit" class="spa-form">
+    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
 
-<form method="post" asp-action="Edit">
-
-    <div asp-validation-summary="ModelOnly" class="text-danger">
-        @* Errores generales (no de un campo concreto), p. ej. email duplicado *@
-    </div>
-
-    <input type="hidden" asp-for="Id" /> @* El id se envía como campo oculto *@
+    <input type="hidden" asp-for="Id" />
 
     <partial name="_FormCliente" />
 
-    <button type="submit" class="btn btn-primary">Guardar</button>
-
+    <div class="d-flex gap-2 mt-4">
+        <button type="submit" class="btn btn-primary">Guardar cambios</button>
+        <a class="btn btn-secondary" asp-action="Details" asp-route-id="@Model.Id">Cancelar</a>
+    </div>
 </form>
-
-<a asp-action="Index" class="btn btn-secondary">Volver al listado</a>
 
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />

@@ -1,0 +1,13 @@
+﻿@model Cliente
+
+<div class="card card-detalle mb-4">
+    <div class="card-body p-4">
+        <h2 class="h4 mb-3">@Model.Nombre</h2>
+        <dl class="row mb-0">
+            <dt class="col-sm-4">@Html.DisplayNameFor(m => m.Telefono)</dt>
+            <dd class="col-sm-8">@Model.Telefono</dd>
+            <dt class="col-sm-4">@Html.DisplayNameFor(m => m.Email)</dt>
+            <dd class="col-sm-8">@Model.Email</dd>
+        </dl>
+    </div>
+</div>

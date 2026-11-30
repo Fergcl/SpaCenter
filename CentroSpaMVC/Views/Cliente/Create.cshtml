@@ -1,19 +1,21 @@
 @model Cliente
 
 @{
-    ViewData["Title"] = "Crear cliente";
+    ViewData["Title"] = "Nuevo cliente";
 }
-<h1>Crear cliente</h1>
 
+<h1>Nuevo cliente</h1>
 
-    <form method="post" asp-action="Create">
-    <div asp-validation-summary="ModelOnly" class="text-danger">
-        @* Errores generales (no de un campo concreto)*@
-        </div>
-        <partial name="_FormCliente" />
-        <button type="submit" class="btn btn-primary">Crear</button>
-    </form>
-    <a asp-action="Index" class="btn btn-secondary">Volver al listado</a>
+<form asp-action="Create" class="spa-form">
+    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+    <partial name="_FormCliente" />
+
+    <div class="d-flex gap-2 mt-4">
+        <button type="submit" class="btn btn-primary">Crear cliente</button>
+        <a class="btn btn-secondary" asp-action="Index">Cancelar</a>
+    </div>
+</form>
 
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />

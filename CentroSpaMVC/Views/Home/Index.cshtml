@@ -2,6 +2,9 @@
     ViewData["Title"] = "Inicio";
 }
 
-<div class="text-center">
-    <h1 class="display-4">SPA RELAX CENTER</h1>
-</div>
+<section class="spa-hero">
+    <h1>Desconecta.<br />Nosotros nos encargamos.</h1>
+    <p class="lead">Gestiona clientes, experiencias y reservas del Spa Relax Center.</p>
+    <a class="btn btn-primary btn-lg" asp-controller="Reserva" asp-action="Create">Nueva reserva</a>
+    <a class="btn btn-secondary btn-lg" asp-controller="Reserva" asp-action="Disponibilidad">Ver disponibilidad</a>
+</section>

@@ -1,0 +1,57 @@
+﻿@model DisponibilidadViewModel
+
+@{
+    ViewData["Title"] = "Consultar disponibilidad";
+}
+
+<h1>Consultar disponibilidad</h1>
+
+<form asp-action="Disponibilidad" method="get" class="row g-2 mb-4">
+    <div class="col-md-4">
+        <label class="form-label">Experiencia</label>
+        <select asp-for="ExperienciaId" asp-items="Model.Experiencias" class="form-select" required>
+            <option value="">-- Selecciona una experiencia --</option>
+        </select>
+    </div>
+    <div class="col-md-3">
+        <label class="form-label">Fecha</label>
+        <input type="date" name="fecha" value="@Model.Fecha?.ToString("yyyy-MM-dd")" class="form-control" required />
+    </div>
+    <div class="col-md-2">
+        <label class="form-label">Hora</label>
+        <input type="time" name="hora" value="@Model.Hora?.ToString("HH:mm")" class="form-control" required />
+    </div>
+    <div class="col-md-3 d-flex align-items-end">
+        <button type="submit" class="btn btn-primary">Consultar</button>
+    </div>
+</form>
+
+@if (Model.HayResultado)
+{
+    <div class="card shadow-sm card-detalle">
+        <div class="card-header">
+            <h4 class="mb-0">@Model.ExperienciaElegida!.Nombre</h4>
+        </div>
+        <div class="card-body">
+            <p class="mb-1">@Model.Fecha?.ToString("dd/MM/yyyy") a las @Model.Hora?.ToString("HH:mm")</p>
+            <dl class="row mb-0">
+                <dt class="col-sm-6">Plazas máximas</dt>
+                <dd class="col-sm-6">@Model.ExperienciaElegida.NumeroMaximoPersonas</dd>
+                <dt class="col-sm-6">Plazas ocupadas</dt>
+                <dd class="col-sm-6">@Model.PlazasOcupadas</dd>
+                <dt class="col-sm-6">Plazas libres</dt>
+                <dd class="col-sm-6">@Model.PlazasLibres</dd>
+            </dl>
+        </div>
+        <div class="card-footer">
+            @if (Model.PlazasLibres > 0)
+            {
+                <span class="text-success fw-bold">✓ Hay disponibilidad</span>
+            }
+            else
+            {
+                <span class="text-danger fw-bold">✗ Completo</span>
+            }
+        </div>
+    </div>
+}

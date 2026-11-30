@@ -108,5 +108,29 @@ namespace CentroSpaMVC.Controllers
             return RedirectToAction(nameof(Index));
         }
 
+        [HttpGet]
+        public IActionResult Disponibilidad(int? experienciaId, DateOnly? fecha, TimeOnly? hora)
+        {
+            DisponibilidadViewModel vm = new()
+            {
+                ExperienciaId = experienciaId,
+                Fecha = fecha ?? DateOnly.FromDateTime(DateTime.Today),
+                Hora = hora ?? new TimeOnly(10, 0),
+                Experiencias = _experienciaRepository.GetExperiencias()
+                    .Select(e => new SelectListItem(e.Nombre, e.Id.ToString()))
+            };
+
+            if (experienciaId.HasValue && fecha.HasValue && hora.HasValue)
+            {
+                vm.ExperienciaElegida = _experienciaRepository.GetExperienciaById(experienciaId.Value);
+
+                if (vm.ExperienciaElegida is not null)
+                {
+                    vm.PlazasOcupadas = _reservaRepository.GetPlazasOcupadas(experienciaId.Value, fecha.Value, hora.Value);
+                }
+            }
+
+            return View(vm);
+        }
     }
 }

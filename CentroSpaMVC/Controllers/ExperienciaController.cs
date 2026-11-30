@@ -1,4 +1,5 @@
 ﻿using CentroSpaMVC.Models;
+using CentroSpaMVC.Models.ViewModels;
 using CentroSpaMVC.Repository;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Data.SqlClient;
@@ -8,10 +9,13 @@ namespace CentroSpaMVC.Controllers
     public class ExperienciaController : Controller
     {
         private readonly ExperienciaRepository _experienciaRepository;
+        private readonly ReservaRepository _reservaRepository;
 
-        public ExperienciaController(ExperienciaRepository experienciaRepository)
+        public ExperienciaController(ExperienciaRepository experienciaRepository,
+                              ReservaRepository reservaRepository)
         {
             _experienciaRepository = experienciaRepository;
+            _reservaRepository = reservaRepository;
         }
 
         //Listado de experiencias. Index por defecto. Desde aquí, se realizan las demás acciones con botones.
@@ -33,7 +37,13 @@ namespace CentroSpaMVC.Controllers
                 return NotFound();
             }
 
-            return View(experiencia);
+            ExperienciaDetalleViewModel vm = new()
+            {
+                Experiencia = experiencia,
+                Reservas = _reservaRepository.GetReservasPorExperiencia(id)
+            };
+
+            return View(vm);
         }
 
         //Crear una experiencia

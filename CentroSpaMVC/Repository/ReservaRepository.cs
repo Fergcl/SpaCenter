@@ -37,27 +37,7 @@ namespace CentroSpaMVC.Repository
 
             while (reader.Read())
             {
-                Reserva reserva = new Reserva
-                {
-                    Id = reader.GetInt32(reader.GetOrdinal("Id")),
-                    ClienteId = reader.GetInt32(reader.GetOrdinal("ClienteId")),
-                    Cliente = new Cliente
-                    {
-                        Id = reader.GetInt32(reader.GetOrdinal("ClienteId")),
-                        Nombre = reader.GetString(reader.GetOrdinal("NombreCliente")),
-                    },
-                    ExperienciaId = reader.GetInt32(reader.GetOrdinal("ExperienciaId")),
-                    Experiencia = new Experiencia
-                    {
-                        Id = reader.GetInt32(reader.GetOrdinal("ExperienciaId")),
-                        Nombre = reader.GetString(reader.GetOrdinal("NombreExperiencia")),
-                    },
-                    Fecha = DateOnly.FromDateTime(reader.GetDateTime(reader.GetOrdinal("Fecha"))),
-                    Hora = TimeOnly.FromTimeSpan(reader.GetTimeSpan(reader.GetOrdinal("Hora"))),
-                    NumeroPersonas = reader.GetInt32(reader.GetOrdinal("NumeroPersonas")),
-                    Estado = reader.GetString(reader.GetOrdinal("Estado")),
-                };
-                listaReservas.Add(reserva);
+                listaReservas.Add(MapearReserva(reader));
             }
             return listaReservas;
         }
@@ -89,26 +69,7 @@ namespace CentroSpaMVC.Repository
 
             if (reader.Read())
             {
-                return new Reserva
-                {
-                    Id = reader.GetInt32(reader.GetOrdinal("Id")),
-                    ClienteId = reader.GetInt32(reader.GetOrdinal("ClienteId")),
-                    Cliente = new Cliente
-                    {
-                        Id = reader.GetInt32(reader.GetOrdinal("ClienteId")),
-                        Nombre = reader.GetString(reader.GetOrdinal("NombreCliente")),
-                    },
-                    ExperienciaId = reader.GetInt32(reader.GetOrdinal("ExperienciaId")),
-                    Experiencia = new Experiencia
-                    {
-                        Id = reader.GetInt32(reader.GetOrdinal("ExperienciaId")),
-                        Nombre = reader.GetString(reader.GetOrdinal("NombreExperiencia")),
-                    },
-                    Fecha = DateOnly.FromDateTime(reader.GetDateTime(reader.GetOrdinal("Fecha"))),
-                    Hora = TimeOnly.FromTimeSpan(reader.GetTimeSpan(reader.GetOrdinal("Hora"))),
-                    NumeroPersonas = reader.GetInt32(reader.GetOrdinal("NumeroPersonas")),
-                    Estado = reader.GetString(reader.GetOrdinal("Estado")),
-                };
+                return MapearReserva(reader);
             }
             return null;
         }
@@ -145,5 +106,84 @@ namespace CentroSpaMVC.Repository
             connection.Open();
             command.ExecuteNonQuery();
         }
+
+        private static Reserva MapearReserva(SqlDataReader reader)
+        {
+            return new Reserva
+            {
+                Id = reader.GetInt32(reader.GetOrdinal("Id")),
+                ClienteId = reader.GetInt32(reader.GetOrdinal("ClienteId")),
+                Cliente = new Cliente
+                {
+                    Id = reader.GetInt32(reader.GetOrdinal("ClienteId")),
+                    Nombre = reader.GetString(reader.GetOrdinal("NombreCliente")),
+                },
+                ExperienciaId = reader.GetInt32(reader.GetOrdinal("ExperienciaId")),
+                Experiencia = new Experiencia
+                {
+                    Id = reader.GetInt32(reader.GetOrdinal("ExperienciaId")),
+                    Nombre = reader.GetString(reader.GetOrdinal("NombreExperiencia")),
+                },
+                Fecha = DateOnly.FromDateTime(reader.GetDateTime(reader.GetOrdinal("Fecha"))),
+                Hora = TimeOnly.FromTimeSpan(reader.GetTimeSpan(reader.GetOrdinal("Hora"))),
+                NumeroPersonas = reader.GetInt32(reader.GetOrdinal("NumeroPersonas")),
+                Estado = reader.GetString(reader.GetOrdinal("Estado")),
+            };
+        }
+
+        public List<Reserva> GetReservasPorExperiencia(int experienciaId)
+        {
+            List<Reserva> listaReservas = new();
+
+            string sql = """
+        SELECT r.Id, r.ClienteId, c.Nombre AS NombreCliente,
+               r.ExperienciaId, e.Nombre AS NombreExperiencia,
+               r.Fecha, r.Hora, r.NumeroPersonas, r.Estado
+        FROM Reservas r
+        INNER JOIN Clientes c     ON r.ClienteId = c.Id
+        INNER JOIN Experiencias e ON r.ExperienciaId = e.Id
+        WHERE r.ExperienciaId = @experienciaId
+        ORDER BY r.Fecha, r.Hora
+        """;
+
+            using SqlConnection connection = new SqlConnection(_cadenaConexion);
+            using SqlCommand command = new SqlCommand(sql, connection);
+
+            command.Parameters.AddWithValue("@experienciaId", experienciaId);
+
+            connection.Open();
+
+            using SqlDataReader reader = command.ExecuteReader();
+
+            while (reader.Read())
+            {
+                listaReservas.Add(MapearReserva(reader));
+            }
+            return listaReservas;
+        }
+
+        public int GetPlazasOcupadas(int experienciaId, DateOnly fecha, TimeOnly hora)
+        {
+            string sql = """
+        SELECT ISNULL(SUM(NumeroPersonas), 0)
+        FROM Reservas
+        WHERE ExperienciaId = @experienciaId
+          AND Fecha = @fecha
+          AND Hora = @hora
+          AND Estado <> 'Cancelada'
+        """;
+
+            using SqlConnection connection = new SqlConnection(_cadenaConexion);
+            using SqlCommand command = new SqlCommand(sql, connection);
+
+            command.Parameters.AddWithValue("@experienciaId", experienciaId);
+            command.Parameters.AddWithValue("@fecha", fecha.ToDateTime(TimeOnly.MinValue));
+            command.Parameters.AddWithValue("@hora", hora.ToTimeSpan());
+
+            connection.Open();
+
+            return (int)command.ExecuteScalar()!;
+        }
+
     }
 }

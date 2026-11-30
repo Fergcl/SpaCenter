@@ -1,0 +1,36 @@
+﻿@model List<Reserva>
+
+<table class="table table-hover">
+    <thead>
+        <tr>
+            <th>Cliente</th>
+            <th>Experiencia</th>
+            <th>Fecha</th>
+            <th>Hora</th>
+            <th>Personas</th>
+            <th>Estado</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var reserva in Model)
+        {
+            <tr>
+                <td>@reserva.Cliente?.Nombre</td>
+                <td>@reserva.Experiencia?.Nombre</td>
+                <td>@reserva.Fecha.ToString("dd/MM/yyyy")</td>
+                <td>@reserva.Hora.ToString("HH:mm")</td>
+                <td>@reserva.NumeroPersonas</td>
+                <td>@reserva.Estado</td>
+                <td>
+                    <a class="btn btn-success btn-sm" asp-controller="Reserva" asp-action="Details" asp-route-id="@reserva.Id">Ver detalle</a>
+                    <a class="btn btn-warning btn-sm" asp-controller="Reserva" asp-action="Edit" asp-route-id="@reserva.Id">Editar</a>
+                    @if (reserva.Estado != "Cancelada")
+                    {
+                        <a class="btn btn-danger btn-sm" asp-controller="Reserva" asp-action="Cancelar" asp-route-id="@reserva.Id">Cancelar</a>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

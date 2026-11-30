@@ -13,41 +13,5 @@
 }
 else
 {
-    <table class="table table-hover">
-        <thead>
-            <tr>
-                <th>ID</th>
-                <th>Cliente ID</th>
-                <th>Nombre Cliente</th>
-                <th>Experiencia ID</th>
-                <th>Nombre Experiencia</th>
-                <th>Fecha</th>
-                <th>Hora</th>
-                <th>Numero de personas</th>
-                <th>Estado</th>
-                <th>Acciones</th>
-            </tr>
-        </thead>
-        <tbody>
-            @foreach (var reserva in Model)
-            {
-                <tr>
-                    <td>@reserva.Id</td>
-                    <td>@reserva.ClienteId</td>
-                    <td>@reserva.Cliente.Nombre</td>
-                    <td>@reserva.ExperienciaId</td>
-                    <td>@reserva.Experiencia.Nombre</td>
-                    <td>@reserva.Fecha</td>
-                    <td>@reserva.Hora</td>
-                    <td>@reserva.NumeroPersonas</td>
-                    <td>@reserva.Estado</td>
-                    <td>
-                        <a class="btn btn-success btn-sm" asp-action="Details" asp-route-id="@reserva.Id">Ver detalle</a>
-                        <a class="btn btn-warning btn-sm" asp-action="Edit" asp-route-id="@reserva.Id">Editar</a>
-                        <a class="btn btn-danger btn-sm" asp-action="Delete" asp-route-id="@reserva.Id">Eliminar</a>
-                    </td>
-                </tr>
-            }
-        </tbody>
-    </table>
+    <partial name="_TablaReservas" />
 }

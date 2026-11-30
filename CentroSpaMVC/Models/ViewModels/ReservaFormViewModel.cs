@@ -12,5 +12,8 @@ namespace CentroSpaMVC.Models.ViewModels
 
         [ValidateNever]
         public IEnumerable<SelectListItem> Experiencias { get; set; } = [];
+
+        [ValidateNever]
+        public IEnumerable<SelectListItem> Estados { get; set; } = [];
     }
 }

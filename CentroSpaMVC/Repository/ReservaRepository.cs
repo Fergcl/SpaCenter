@@ -185,5 +185,33 @@ namespace CentroSpaMVC.Repository
             return (int)command.ExecuteScalar()!;
         }
 
+        public void Update(Reserva reserva)
+        {
+            string sql = """
+        UPDATE Reservas
+        SET ClienteId = @clienteId,
+            ExperienciaId = @experienciaId,
+            Fecha = @fecha,
+            Hora = @hora,
+            NumeroPersonas = @numeroPersonas,
+            Estado = @estado
+        WHERE Id = @id
+        """;
+
+            using SqlConnection connection = new SqlConnection(_cadenaConexion);
+            using SqlCommand command = new SqlCommand(sql, connection);
+
+            command.Parameters.AddWithValue("@id", reserva.Id);
+            command.Parameters.AddWithValue("@clienteId", reserva.ClienteId);
+            command.Parameters.AddWithValue("@experienciaId", reserva.ExperienciaId);
+            command.Parameters.AddWithValue("@fecha", reserva.Fecha.ToDateTime(TimeOnly.MinValue));
+            command.Parameters.AddWithValue("@hora", reserva.Hora.ToTimeSpan());
+            command.Parameters.AddWithValue("@numeroPersonas", reserva.NumeroPersonas);
+            command.Parameters.AddWithValue("@estado", reserva.Estado);
+
+            connection.Open();
+            command.ExecuteNonQuery();
+        }
+
     }
 }

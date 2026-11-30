@@ -1,0 +1,28 @@
+﻿@model ReservaFormViewModel
+
+@{
+    ViewData["Title"] = "Editar reserva";
+}
+
+<h1>Editar reserva #@Model.Reserva.Id</h1>
+
+<form asp-action="Edit">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+    <input type="hidden" asp-for="Reserva.Id" />
+
+    <partial name="_FormReserva" />
+
+    <div class="mb-3">
+        <label asp-for="Reserva.Estado" class="form-label"></label>
+        <select asp-for="Reserva.Estado" asp-items="Model.Estados" class="form-select"></select>
+        <span asp-validation-for="Reserva.Estado" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Guardar cambios</button>
+    <a asp-action="Index" class="btn btn-secondary">Volver al listado</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

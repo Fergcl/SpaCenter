@@ -27,6 +27,20 @@ namespace CentroSpaMVC.Controllers
 
             vm.Experiencias = _experienciaRepository.GetExperiencias()
                 .Select(e => new SelectListItem(e.Nombre, e.Id.ToString()));
+
+            vm.Estados = new[] { "Pendiente", "Confirmada", "Cancelada", "Completada" }
+                .Select(e => new SelectListItem(e, e));
+        }
+
+        private void ValidarNumeroPersonas(Reserva reserva)
+        {
+            Experiencia? experiencia = _experienciaRepository.GetExperienciaById(reserva.ExperienciaId);
+
+            if (experiencia is not null && reserva.NumeroPersonas > experiencia.NumeroMaximoPersonas)
+            {
+                ModelState.AddModelError("Reserva.NumeroPersonas",
+                    $"Esta experiencia admite como máximo {experiencia.NumeroMaximoPersonas} personas.");
+            }
         }
 
         [HttpGet]
@@ -63,13 +77,7 @@ namespace CentroSpaMVC.Controllers
         public IActionResult Create(ReservaFormViewModel vm)
         {
             //No superar el máximo de personas de la experiencia
-            Experiencia? experiencia = _experienciaRepository.GetExperienciaById(vm.Reserva.ExperienciaId);
-
-            if (experiencia is not null && vm.Reserva.NumeroPersonas > experiencia.NumeroMaximoPersonas)
-            {
-                ModelState.AddModelError("Reserva.NumeroPersonas",
-                    $"Esta experiencia admite como máximo {experiencia.NumeroMaximoPersonas} personas.");
-            }
+            ValidarNumeroPersonas(vm.Reserva);
 
             if (!ModelState.IsValid)
             {
@@ -132,5 +140,38 @@ namespace CentroSpaMVC.Controllers
 
             return View(vm);
         }
+
+        [HttpGet]
+        public IActionResult Edit(int id)
+        {
+            Reserva? reserva = _reservaRepository.GetReservaById(id);
+
+            if (reserva is null)
+            {
+                return NotFound();
+            }
+
+            ReservaFormViewModel vm = new() { Reserva = reserva };
+            CargarListas(vm);
+            return View(vm);
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public IActionResult Edit(ReservaFormViewModel vm)
+        {
+            ValidarNumeroPersonas(vm.Reserva);
+
+            if (!ModelState.IsValid)
+            {
+                CargarListas(vm);
+                return View(vm);
+            }
+
+            _reservaRepository.Update(vm.Reserva);
+
+            return RedirectToAction(nameof(Index));
+        }
+
     }
 }

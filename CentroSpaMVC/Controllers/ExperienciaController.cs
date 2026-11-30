@@ -64,6 +64,7 @@ namespace CentroSpaMVC.Controllers
 
             _experienciaRepository.Insert(experiencia);
 
+            TempData["Mensaje"] = $"Experiencia «{experiencia.Nombre}» creada.";
             return RedirectToAction(nameof(Index)); //así avisa si se cambia el nombre del método
         }
 
@@ -91,7 +92,7 @@ namespace CentroSpaMVC.Controllers
             }
             _experienciaRepository.Update(experiencia);
 
-
+            TempData["Mensaje"] = $"Experiencia «{experiencia.Nombre}» actualizada.";
             return RedirectToAction(nameof(Index));
         }
 
@@ -124,6 +125,7 @@ namespace CentroSpaMVC.Controllers
                 return View("Delete", experiencia);
             }
 
+            TempData["Mensaje"] = "Experiencia eliminada.";
             return RedirectToAction(nameof(Index));
         }
     }

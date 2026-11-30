@@ -62,6 +62,7 @@ namespace CentroSpaMVC.Controllers
                 return View(cliente);
             }
 
+            TempData["Mensaje"] = $"Cliente «{cliente.Nombre}» creado correctamente.";
             return RedirectToAction(nameof(Index)); //así avisa si se cambia el nombre del método
         }
 
@@ -97,7 +98,7 @@ namespace CentroSpaMVC.Controllers
                 ModelState.AddModelError(nameof(Cliente.Email), "Ya existe otro cliente con ese email.");
                 return View(cliente);
             }
-
+            TempData["Mensaje"] = $"Cliente «{cliente.Nombre}» actualizado.";
             return RedirectToAction(nameof(Index));
         }
 
@@ -129,7 +130,7 @@ namespace CentroSpaMVC.Controllers
                 ModelState.AddModelError("", "No se puede eliminar: el cliente tiene reservas asociadas.");
                 return View("Delete", cliente);
             }
-
+            TempData["Mensaje"] = "Cliente eliminado.";
             return RedirectToAction(nameof(Index));
         }
 

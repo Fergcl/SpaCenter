@@ -86,7 +86,7 @@ namespace CentroSpaMVC.Controllers
             }
 
             _reservaRepository.Insert(vm.Reserva);
-
+            TempData["Mensaje"] = "Reserva creada correctamente.";
             return RedirectToAction(nameof(Index));
         }
 
@@ -102,6 +102,7 @@ namespace CentroSpaMVC.Controllers
 
             if (reserva.Estado == "Cancelada")
             {
+                TempData["Error"] = "Esta reserva ya estaba cancelada.";
                 return RedirectToAction(nameof(Details), new { id });
             }
 
@@ -113,6 +114,7 @@ namespace CentroSpaMVC.Controllers
         public IActionResult CancelarConfirmado(int id)
         {
             _reservaRepository.Cancelar(id);
+            TempData["Mensaje"] = "Reserva cancelada.";
             return RedirectToAction(nameof(Index));
         }
 
@@ -169,7 +171,7 @@ namespace CentroSpaMVC.Controllers
             }
 
             _reservaRepository.Update(vm.Reserva);
-
+            TempData["Mensaje"] = "Reserva actualizada.";
             return RedirectToAction(nameof(Index));
         }
 

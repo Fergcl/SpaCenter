@@ -14,7 +14,7 @@ namespace CentroSpaMVC.Controllers
             _experienciaRepository = experienciaRepository;
         }
 
-        //Listado de reservas. Index por defecto. Desde aquí, se realizan las demás acciones con botones.
+        //Listado de experiencias. Index por defecto. Desde aquí, se realizan las demás acciones con botones.
         [HttpGet]
         public IActionResult Index()
         {
@@ -79,16 +79,8 @@ namespace CentroSpaMVC.Controllers
             {
                 return View(experiencia);
             }
+            _experienciaRepository.Update(experiencia);
 
-            try
-            {
-                _experienciaRepository.Update(experiencia);
-            }
-            catch (SqlException ex) when (ex.Number == 2627)
-            {
-                ModelState.AddModelError(nameof(Cliente.Email), "Ya existe otro cliente con ese email.");
-                return View(experiencia);
-            }
 
             return RedirectToAction(nameof(Index));
         }

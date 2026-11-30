@@ -53,6 +53,7 @@ namespace CentroSpaMVC.Controllers
         public IActionResult Create()
         {
             ReservaFormViewModel vm = new();
+            vm.Reserva.Fecha = DateOnly.FromDateTime(DateTime.Today);
             CargarListas(vm);
             return View(vm);
         }
@@ -61,6 +62,15 @@ namespace CentroSpaMVC.Controllers
         [ValidateAntiForgeryToken]
         public IActionResult Create(ReservaFormViewModel vm)
         {
+            // Regla de negocio: no superar el máximo de personas de la experiencia
+            Experiencia? experiencia = _experienciaRepository.GetExperienciaById(vm.Reserva.ExperienciaId);
+
+            if (experiencia is not null && vm.Reserva.NumeroPersonas > experiencia.NumeroMaximoPersonas)
+            {
+                ModelState.AddModelError("Reserva.NumeroPersonas",
+                    $"Esta experiencia admite como máximo {experiencia.NumeroMaximoPersonas} personas.");
+            }
+
             if (!ModelState.IsValid)
             {
                 CargarListas(vm);
@@ -68,9 +78,9 @@ namespace CentroSpaMVC.Controllers
             }
 
             _reservaRepository.Insert(vm.Reserva);
-            
-            return RedirectToAction(nameof(Index)); //así avisa si se cambia el nombre del método
+
+            return RedirectToAction(nameof(Index));
         }
-    
+
     }
 }

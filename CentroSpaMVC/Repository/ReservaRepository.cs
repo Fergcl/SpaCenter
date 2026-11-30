@@ -12,6 +12,30 @@ namespace CentroSpaMVC.Repository
             _cadenaConexion = configuration.GetConnectionString("ConexionSpa")!; //! significa que no saque la advertencia de null.
         }
 
+        private static Reserva MapearReserva(SqlDataReader reader)
+        {
+            return new Reserva
+            {
+                Id = reader.GetInt32(reader.GetOrdinal("Id")),
+                ClienteId = reader.GetInt32(reader.GetOrdinal("ClienteId")),
+                Cliente = new Cliente
+                {
+                    Id = reader.GetInt32(reader.GetOrdinal("ClienteId")),
+                    Nombre = reader.GetString(reader.GetOrdinal("NombreCliente")),
+                },
+                ExperienciaId = reader.GetInt32(reader.GetOrdinal("ExperienciaId")),
+                Experiencia = new Experiencia
+                {
+                    Id = reader.GetInt32(reader.GetOrdinal("ExperienciaId")),
+                    Nombre = reader.GetString(reader.GetOrdinal("NombreExperiencia")),
+                },
+                Fecha = DateOnly.FromDateTime(reader.GetDateTime(reader.GetOrdinal("Fecha"))),
+                Hora = TimeOnly.FromTimeSpan(reader.GetTimeSpan(reader.GetOrdinal("Hora"))),
+                NumeroPersonas = reader.GetInt32(reader.GetOrdinal("NumeroPersonas")),
+                Estado = reader.GetString(reader.GetOrdinal("Estado")),
+            };
+        }
+
         //Obtener listado de reservas
         public List<Reserva> GetReservas()
         {
@@ -65,8 +89,6 @@ namespace CentroSpaMVC.Repository
 
             using SqlDataReader reader = command.ExecuteReader();
 
-            Cliente cliente = new Cliente();
-
             if (reader.Read())
             {
                 return MapearReserva(reader);
@@ -107,30 +129,6 @@ namespace CentroSpaMVC.Repository
             command.ExecuteNonQuery();
         }
 
-        private static Reserva MapearReserva(SqlDataReader reader)
-        {
-            return new Reserva
-            {
-                Id = reader.GetInt32(reader.GetOrdinal("Id")),
-                ClienteId = reader.GetInt32(reader.GetOrdinal("ClienteId")),
-                Cliente = new Cliente
-                {
-                    Id = reader.GetInt32(reader.GetOrdinal("ClienteId")),
-                    Nombre = reader.GetString(reader.GetOrdinal("NombreCliente")),
-                },
-                ExperienciaId = reader.GetInt32(reader.GetOrdinal("ExperienciaId")),
-                Experiencia = new Experiencia
-                {
-                    Id = reader.GetInt32(reader.GetOrdinal("ExperienciaId")),
-                    Nombre = reader.GetString(reader.GetOrdinal("NombreExperiencia")),
-                },
-                Fecha = DateOnly.FromDateTime(reader.GetDateTime(reader.GetOrdinal("Fecha"))),
-                Hora = TimeOnly.FromTimeSpan(reader.GetTimeSpan(reader.GetOrdinal("Hora"))),
-                NumeroPersonas = reader.GetInt32(reader.GetOrdinal("NumeroPersonas")),
-                Estado = reader.GetString(reader.GetOrdinal("Estado")),
-            };
-        }
-
         public List<Reserva> GetReservasPorExperiencia(int experienciaId)
         {
             List<Reserva> listaReservas = new();
@@ -162,7 +160,7 @@ namespace CentroSpaMVC.Repository
             return listaReservas;
         }
 
-        public int GetPlazasOcupadas(int experienciaId, DateOnly fecha, TimeOnly hora)
+        public int GetPlazasOcupadas(int experienciaId, DateOnly fecha, TimeOnly hora, int reservaIdExcluida = 0)
         {
             string sql = """
         SELECT ISNULL(SUM(NumeroPersonas), 0)
@@ -171,6 +169,7 @@ namespace CentroSpaMVC.Repository
           AND Fecha = @fecha
           AND Hora = @hora
           AND Estado <> 'Cancelada'
+          AND Id <> @reservaIdExcluida
         """;
 
             using SqlConnection connection = new SqlConnection(_cadenaConexion);
@@ -179,6 +178,7 @@ namespace CentroSpaMVC.Repository
             command.Parameters.AddWithValue("@experienciaId", experienciaId);
             command.Parameters.AddWithValue("@fecha", fecha.ToDateTime(TimeOnly.MinValue));
             command.Parameters.AddWithValue("@hora", hora.ToTimeSpan());
+            command.Parameters.AddWithValue("@reservaIdExcluida", reservaIdExcluida);
 
             connection.Open();
 

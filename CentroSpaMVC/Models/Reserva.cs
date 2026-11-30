@@ -9,9 +9,11 @@ namespace CentroSpaMVC.Models
         public int Id { get; set; }
 
         [Required]
+        [Range(1, int.MaxValue, ErrorMessage = "Elige un cliente.")]
         public int ClienteId { get; set; }
 
         [Required]
+        [Range(1, int.MaxValue, ErrorMessage = "Elige una experiencia.")]
         public int ExperienciaId { get; set; }
 
         [Required]
@@ -21,10 +23,12 @@ namespace CentroSpaMVC.Models
         public TimeOnly Hora { get; set; }
 
         [Required]
+        [Range(1, int.MaxValue, ErrorMessage = "Introduce mínimo a una persona.")]
         public int NumeroPersonas { get; set; }
 
         [Required]
         [StringLength(20)]
+        [AllowedValues("Pendiente", "Confirmada", "Cancelada", "Completada")]
         public string Estado { get; set; } = "Pendiente";
 
         //Objetos que lo componen

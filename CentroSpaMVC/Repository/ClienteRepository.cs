@@ -91,7 +91,7 @@ namespace CentroSpaMVC.Repository
 
         public void Update(Cliente cliente)
         {
-            string sql = "UPDATE Clientes SET Nombre = @nombre, Telefono = @telefono, Email = @email WHERE id = @id";
+            string sql = "UPDATE Clientes SET Nombre = @nombre, Telefono = @telefono, Email = @email WHERE Id = @id";
 
             using SqlConnection connection = new SqlConnection(_cadenaConexion);
 

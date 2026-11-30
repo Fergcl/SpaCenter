@@ -20,6 +20,32 @@ namespace CentroSpaMVC.Controllers
             _clienteRepository = clienteRepository;
         }
 
+        private void ValidarAforo(Reserva reserva)
+        {
+            Experiencia? experiencia = _experienciaRepository.GetExperienciaById(reserva.ExperienciaId);
+
+            if (experiencia is null)
+                return;   // el [Range] de ExperienciaId ya avisa si no se ha elegido
+
+            // Una reserva cancelada no ocupa plazas
+            if (reserva.Estado == "Cancelada")
+                return;
+
+            // Plazas ya ocupadas a esa hora, sin contar esta reserva (en Create, Id = 0)
+            int ocupadas = _reservaRepository.GetPlazasOcupadas(
+                reserva.ExperienciaId, reserva.Fecha, reserva.Hora, reserva.Id);
+
+            int libres = experiencia.NumeroMaximoPersonas - ocupadas;
+
+            if (reserva.NumeroPersonas > libres)
+            {
+                ModelState.AddModelError("Reserva.NumeroPersonas",
+                    libres > 0
+                        ? $"Solo quedan {libres} plazas libres a esa hora (aforo: {experiencia.NumeroMaximoPersonas})."
+                        : "No quedan plazas libres a esa hora.");
+            }
+        }
+
         private void CargarListas(ReservaFormViewModel vm)
         {
             vm.Clientes = _clienteRepository.GetClientes()
@@ -30,17 +56,6 @@ namespace CentroSpaMVC.Controllers
 
             vm.Estados = new[] { "Pendiente", "Confirmada", "Cancelada", "Completada" }
                 .Select(e => new SelectListItem(e, e));
-        }
-
-        private void ValidarNumeroPersonas(Reserva reserva)
-        {
-            Experiencia? experiencia = _experienciaRepository.GetExperienciaById(reserva.ExperienciaId);
-
-            if (experiencia is not null && reserva.NumeroPersonas > experiencia.NumeroMaximoPersonas)
-            {
-                ModelState.AddModelError("Reserva.NumeroPersonas",
-                    $"Esta experiencia admite como máximo {experiencia.NumeroMaximoPersonas} personas.");
-            }
         }
 
         [HttpGet]
@@ -77,7 +92,7 @@ namespace CentroSpaMVC.Controllers
         public IActionResult Create(ReservaFormViewModel vm)
         {
             //No superar el máximo de personas de la experiencia
-            ValidarNumeroPersonas(vm.Reserva);
+            ValidarAforo(vm.Reserva);
 
             if (!ModelState.IsValid)
             {
@@ -162,7 +177,7 @@ namespace CentroSpaMVC.Controllers
         [ValidateAntiForgeryToken]
         public IActionResult Edit(ReservaFormViewModel vm)
         {
-            ValidarNumeroPersonas(vm.Reserva);
+            ValidarAforo(vm.Reserva);
 
             if (!ModelState.IsValid)
             {

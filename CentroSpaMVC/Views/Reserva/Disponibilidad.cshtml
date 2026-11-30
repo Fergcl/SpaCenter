@@ -4,48 +4,57 @@
     ViewData["Title"] = "Consultar disponibilidad";
 }
 
-<h1>Disponibilidad</h1>
+<div class="row g-5">
+    <div class="col-lg-7">
+        <h1>Disponibilidad</h1>
 
-<form asp-action="Disponibilidad" method="get" class="row g-3 align-items-end mb-5">
-    <div class="col-md-4">
-        <label for="ExperienciaId" class="form-label">Experiencia</label>
-        <select asp-for="ExperienciaId" asp-items="Model.Experiencias" class="form-select" required>
-            <option value="">Elige una experiencia</option>
-        </select>
-    </div>
-    <div class="col-md-3">
-        <label for="fecha" class="form-label">Fecha</label>
-        <input type="date" id="fecha" name="fecha" value="@Model.Fecha?.ToString("yyyy-MM-dd")" class="form-control" required />
-    </div>
-    <div class="col-md-2">
-        <label for="hora" class="form-label">Hora</label>
-        <input type="time" id="hora" name="hora" value="@Model.Hora?.ToString("HH:mm")" class="form-control" required />
-    </div>
-    <div class="col-md-3">
-        <button type="submit" class="btn btn-primary w-100">Consultar</button>
-    </div>
-</form>
-
-@if (Model.HayResultado)
-{
-    <div class="card card-detalle">
-        <div class="card-body p-4">
-            <h2 class="h4 mb-1">@Model.ExperienciaElegida!.Nombre</h2>
-            <p class="text-secondary mb-4">@Model.Fecha?.ToString("dd/MM/yyyy") · @Model.Hora?.ToString("HH:mm")</p>
-
-            <div class="d-flex align-items-baseline gap-2 mb-3">
-                <span class="spa-cifra">@Model.PlazasLibres</span>
-                <span>plazas libres de @Model.ExperienciaElegida.NumeroMaximoPersonas</span>
+        <form asp-action="Disponibilidad" method="get" class="row g-3 align-items-end mb-5">
+            <div class="col-12">
+                <label for="ExperienciaId" class="form-label">Experiencia</label>
+                <select asp-for="ExperienciaId" asp-items="Model.Experiencias" class="form-select" required>
+                    <option value="">Elige una experiencia</option>
+                </select>
             </div>
+            <div class="col-sm-6">
+                <label for="fecha" class="form-label">Fecha</label>
+                <input type="date" id="fecha" name="fecha" value="@Model.Fecha?.ToString("yyyy-MM-dd")" class="form-control" required />
+            </div>
+            <div class="col-sm-6">
+                <label for="hora" class="form-label">Hora</label>
+                <input type="time" id="hora" name="hora" value="@Model.Hora?.ToString("HH:mm")" class="form-control" required />
+            </div>
+            <div class="col-12">
+                <button type="submit" class="btn btn-primary">Consultar</button>
+            </div>
+        </form>
 
-            @if (Model.PlazasLibres > 0)
-            {
-                <partial name="_EstadoReserva" model="@("Disponible")" />
-            }
-            else
-            {
-                <partial name="_EstadoReserva" model="@("Completo")" />
-            }
-        </div>
+        @if (Model.HayResultado)
+        {
+            <div class="card">
+                <div class="card-body p-4">
+                    <h2 class="h4 mb-1">@Model.ExperienciaElegida!.Nombre</h2>
+                    <p class="text-secondary mb-4">@Model.Fecha?.ToString("dd/MM/yyyy") · @Model.Hora?.ToString("HH:mm")</p>
+
+                    <div class="d-flex align-items-baseline gap-2 mb-3">
+                        <span class="spa-cifra">@Model.PlazasLibres</span>
+                        <span>plazas libres de @Model.ExperienciaElegida.NumeroMaximoPersonas</span>
+                    </div>
+
+                    @if (Model.PlazasLibres > 0)
+                    {
+                        <partial name="_EstadoReserva" model="@("Disponible")" />
+                    }
+                    else
+                    {
+                        <partial name="_EstadoReserva" model="@("Completo")" />
+                    }
+                </div>
+            </div>
+        }
     </div>
-}
+
+    @* Foto decorativa: solo en pantallas grandes *@
+    <div class="col-lg-5 d-none d-lg-block">
+        <img class="spa-foto-lateral" src="~/img/jacuzzis.webp" alt="" loading="lazy" />
+    </div>
+</div>

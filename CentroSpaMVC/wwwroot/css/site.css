@@ -42,21 +42,21 @@ h1 {
     --bs-navbar-nav-link-padding-x: 1rem;
 }
 
-    .spa-navbar .navbar-brand {
-        font-weight: 900;
-        text-transform: uppercase;
-        letter-spacing: 0.05em;
-    }
+.spa-navbar .navbar-brand {
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
 
-    .spa-navbar .nav-link {
-        font-weight: 500;
-    }
+.spa-navbar .nav-link {
+    font-weight: 500;
+}
 
-        .spa-navbar .nav-link:hover {
-            text-decoration: underline;
-            text-decoration-thickness: 2px;
-            text-underline-offset: 6px;
-        }
+.spa-navbar .nav-link:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 6px;
+}
 
 /* ===== 4. Botones tipo "pastilla" ===== */
 .btn {
@@ -93,20 +93,20 @@ h1 {
     --bs-table-hover-bg: var(--spa-gris-claro);
 }
 
-    .table thead th {
-        font-size: 0.75rem;
-        font-weight: 600;
-        text-transform: uppercase;
-        letter-spacing: 0.08em;
-        color: var(--spa-gris);
-        border-bottom: 2px solid var(--spa-negro);
-    }
+.table thead th {
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--spa-gris);
+    border-bottom: 2px solid var(--spa-negro);
+}
 
-    .table td {
-        padding-top: 1rem;
-        padding-bottom: 1rem;
-        vertical-align: middle;
-    }
+.table td {
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+    vertical-align: middle;
+}
 
 /* ===== 6. Formularios ===== */
 .spa-form {
@@ -123,10 +123,10 @@ h1 {
     padding: 0.75rem 1rem;
 }
 
-    .form-control:focus, .form-select:focus {
-        border-color: var(--spa-negro);
-        box-shadow: 0 0 0 1px var(--spa-negro);
-    }
+.form-control:focus, .form-select:focus {
+    border-color: var(--spa-negro);
+    box-shadow: 0 0 0 1px var(--spa-negro);
+}
 
 /* ===== 7. Tarjetas de detalle ===== */
 .card {
@@ -145,38 +145,88 @@ h1 {
 }
 
 /* ===== 8. Portada ===== */
+
+/* Bloque gris sin foto (lo usa la página de error) */
 .spa-hero {
     background: var(--spa-gris-claro);
     border-radius: 1.5rem;
     padding: clamp(2rem, 6vw, 5rem);
 }
 
-    .spa-hero h1 {
-        font-size: clamp(2.5rem, 7vw, 5rem);
-    }
+.spa-hero h1 {
+    font-size: clamp(2.5rem, 7vw, 5rem);
+}
 
-    .spa-hero .lead {
-        color: var(--spa-gris);
-        margin-bottom: 2rem;
-    }
+.spa-hero .lead {
+    color: var(--spa-gris);
+    margin-bottom: 2rem;
+}
 
+/* Portada con foto: la imagen llega desde la vista en la variable --imagen.
+   El degradado oscuro va encima de la foto para que el texto blanco se lea. */
+.spa-hero-foto {
+    display: flex;
+    align-items: flex-end;
+    min-height: 70vh;
+    padding: clamp(2rem, 6vw, 5rem);
+    border-radius: 1.5rem;
+    color: #fff;
+    background:
+        linear-gradient(to top, rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.1) 60%),
+        var(--imagen) center / cover no-repeat;
+}
+
+.spa-hero-contenido {
+    max-width: 640px;
+}
+
+.spa-hero-foto h1 {
+    font-size: clamp(2.5rem, 7vw, 5rem);
+}
+
+.spa-hero-foto .lead {
+    margin-bottom: 2rem;
+    opacity: 0.9;
+}
+
+/* Tarjetas de acceso rápido con foto */
 .spa-tile {
     display: flex;
     flex-direction: column;
-    gap: 0.5rem;
     height: 100%;
-    padding: 2rem;
     border: 1px solid var(--spa-borde);
     border-radius: 1rem;
+    overflow: hidden;          /* recorta la foto con las esquinas redondeadas */
     color: var(--spa-negro);
     text-decoration: none;
     transition: border-color 0.2s, transform 0.2s;
 }
 
-    .spa-tile:hover {
-        border-color: var(--spa-negro);
-        transform: translateY(-4px);
-    }
+.spa-tile:hover {
+    border-color: var(--spa-negro);
+    transform: translateY(-4px);
+}
+
+.spa-tile-img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;         /* rellena el hueco sin deformar la foto */
+    transition: transform 0.4s;
+}
+
+.spa-tile:hover .spa-tile-img {
+    transform: scale(1.05);
+}
+
+.spa-tile-cuerpo {
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+    gap: 0.5rem;
+    padding: 1.5rem 2rem 2rem;
+    background: #fff;
+    position: relative;        /* queda por encima de la foto ampliada */
+}
 
 .spa-tile-titulo {
     font-size: 1.5rem;
@@ -198,6 +248,64 @@ h1 {
     transform: translateX(6px);
 }
 
+/* Galería: la primera foto ocupa 2 columnas y 2 filas */
+.spa-galeria {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-auto-rows: 200px;
+    gap: 1rem;
+}
+
+.spa-galeria img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 1rem;
+}
+
+.spa-galeria-grande {
+    grid-column: span 2;
+    grid-row: span 2;
+}
+
+@media (max-width: 767.98px) {
+    .spa-galeria {
+        grid-template-columns: repeat(2, 1fr);
+        grid-auto-rows: 150px;
+    }
+}
+
+.spa-mapa {
+    width: 100%;
+    border-radius: 1rem;
+    border: 1px solid var(--spa-borde);
+}
+
+/* Cabecera de los listados, con foto de fondo */
+.spa-banner {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 1rem;
+    min-height: 240px;
+    padding: 2rem;
+    border-radius: 1.5rem;
+    color: #fff;
+    background:
+        linear-gradient(to top, rgba(0, 0, 0, 0.65), rgba(0, 0, 0, 0.05)),
+        var(--imagen) center / cover no-repeat;
+}
+
+/* Foto decorativa a un lado (Disponibilidad) */
+.spa-foto-lateral {
+    width: 100%;
+    height: 100%;
+    min-height: 420px;
+    object-fit: cover;
+    border-radius: 1.5rem;
+}
+
 /* ===== 9. Pie ===== */
 .spa-footer {
     background: var(--spa-negro);
@@ -206,6 +314,36 @@ h1 {
     font-size: 0.875rem;
 }
 
-    .spa-footer a {
-        color: #fff;
-    }
+.spa-footer a {
+    color: #fff;
+}
+
+/* ===== 10. Estados y avisos ===== */
+.estado {
+    display: inline-block;
+    padding: 0.25rem 0.75rem;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    white-space: nowrap;
+}
+
+.estado-pendiente  { background: #fff4d6; color: #8a6100; }
+.estado-confirmada { background: #e3f1ea; color: #1e6b47; }
+.estado-completada { background: var(--spa-negro); color: #fff; }
+.estado-cancelada  { background: var(--spa-gris-claro); color: var(--spa-gris); text-decoration: line-through; }
+.estado-disponible { background: #e3f1ea; color: #1e6b47; }
+.estado-completo   { background: #fde8e8; color: #b42318; }
+
+.spa-cifra {
+    font-size: 3.5rem;
+    font-weight: 900;
+    line-height: 1;
+}
+
+.alert {
+    border: none;
+    border-radius: 1rem;
+}

@@ -1,0 +1,37 @@
+@model ReservaFormViewModel
+
+<div class="mb-3">
+    <label asp-for="Reserva.ClienteId" class="form-label">Cliente</label>
+    <select asp-for="Reserva.ClienteId" asp-items="Model.Clientes" class="form-select">
+        <option value="">Elige un cliente</option>
+    </select>
+    <span asp-validation-for="Reserva.ClienteId" class="text-danger"></span>
+</div>
+
+<div class="mb-3">
+    <label asp-for="Reserva.ExperienciaId" class="form-label">Experiencia</label>
+    <select asp-for="Reserva.ExperienciaId" asp-items="Model.Experiencias" class="form-select">
+        <option value="">Elige una experiencia</option>
+    </select>
+    <span asp-validation-for="Reserva.ExperienciaId" class="text-danger"></span>
+</div>
+
+<div class="row g-3 mb-3">
+    <div class="col-sm-5">
+        <label asp-for="Reserva.Fecha" class="form-label"></label>
+        <input asp-for="Reserva.Fecha" type="date" class="form-control" />
+        <span asp-validation-for="Reserva.Fecha" class="text-danger"></span>
+    </div>
+
+    <div class="col-sm-4">
+        <label asp-for="Reserva.Hora" class="form-label"></label>
+        <input asp-for="Reserva.Hora" type="time" class="form-control" />
+        <span asp-validation-for="Reserva.Hora" class="text-danger"></span>
+    </div>
+
+    <div class="col-sm-3">
+        <label asp-for="Reserva.NumeroPersonas" class="form-label"></label>
+        <input asp-for="Reserva.NumeroPersonas" class="form-control" min="1" />
+        <span asp-validation-for="Reserva.NumeroPersonas" class="text-danger"></span>
+    </div>
+</div>

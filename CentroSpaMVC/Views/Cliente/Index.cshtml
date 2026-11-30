@@ -1,13 +1,13 @@
-﻿@model List<Cliente>
+@model List<Cliente>
 
 @{
     ViewData["Title"] = "Clientes";
 }
 
-<div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
+<section class="spa-banner mb-5" style="--imagen: url('@Url.Content("~/img/velas.webp")')">
     <h1 class="mb-0">Clientes</h1>
-    <a class="btn btn-primary" asp-action="Create">Nuevo cliente</a>
-</div>
+    <a class="btn btn-light" asp-action="Create">Nuevo cliente</a>
+</section>
 
 @if (!Model.Any())
 {

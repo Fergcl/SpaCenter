@@ -1,36 +1,76 @@
-﻿@{
+@{
     ViewData["Title"] = "Inicio";
 }
 
-<section class="spa-hero mb-5">
-    <h1>Desconecta.<br />Nosotros nos encargamos.</h1>
-    <p class="lead">Gestiona clientes, experiencias y reservas del Spa Relax Center.</p>
-    <div class="d-flex flex-wrap gap-2">
-        <a class="btn btn-primary btn-lg" asp-controller="Reserva" asp-action="Create">Nueva reserva</a>
-        <a class="btn btn-secondary btn-lg" asp-controller="Reserva" asp-action="Disponibilidad">Ver disponibilidad</a>
+@* ===== Portada con foto de fondo ===== *@
+<section class="spa-hero-foto mb-5" style="--imagen: url('@Url.Content("~/img/hero.webp")')">
+    <div class="spa-hero-contenido">
+        <h1>Desconecta.<br />Nosotros nos encargamos.</h1>
+        <p class="lead">Gestiona clientes, experiencias y reservas del Spa Relax Center.</p>
+        <div class="d-flex flex-wrap gap-2">
+            <a class="btn btn-light btn-lg" asp-controller="Reserva" asp-action="Create">Nueva reserva</a>
+            <a class="btn btn-outline-light btn-lg" asp-controller="Reserva" asp-action="Disponibilidad">Ver disponibilidad</a>
+        </div>
     </div>
 </section>
 
-<div class="row g-4">
+@* ===== Accesos rápidos ===== *@
+<div class="row g-4 mb-5">
     <div class="col-md-4">
         <a class="spa-tile" asp-controller="Cliente" asp-action="Index">
-            <span class="spa-tile-titulo">Clientes</span>
-            <span class="spa-tile-texto">Altas, datos de contacto e historial.</span>
-            <span class="spa-tile-flecha">→</span>
+            <img class="spa-tile-img" src="~/img/toallas.webp" alt="" loading="lazy" />
+            <div class="spa-tile-cuerpo">
+                <span class="spa-tile-titulo">Clientes</span>
+                <span class="spa-tile-texto">Altas, datos de contacto e historial.</span>
+                <span class="spa-tile-flecha">→</span>
+            </div>
         </a>
     </div>
     <div class="col-md-4">
         <a class="spa-tile" asp-controller="Experiencia" asp-action="Index">
-            <span class="spa-tile-titulo">Experiencias</span>
-            <span class="spa-tile-texto">Masajes, circuitos y tratamientos.</span>
-            <span class="spa-tile-flecha">→</span>
+            <img class="spa-tile-img" src="~/img/piscina.webp" alt="" loading="lazy" />
+            <div class="spa-tile-cuerpo">
+                <span class="spa-tile-titulo">Experiencias</span>
+                <span class="spa-tile-texto">Masajes, circuitos y tratamientos.</span>
+                <span class="spa-tile-flecha">→</span>
+            </div>
         </a>
     </div>
     <div class="col-md-4">
         <a class="spa-tile" asp-controller="Reserva" asp-action="Index">
-            <span class="spa-tile-titulo">Reservas</span>
-            <span class="spa-tile-texto">Agenda, estados y cancelaciones.</span>
-            <span class="spa-tile-flecha">→</span>
+            <img class="spa-tile-img" src="~/img/piedras-velas.webp" alt="" loading="lazy" />
+            <div class="spa-tile-cuerpo">
+                <span class="spa-tile-titulo">Reservas</span>
+                <span class="spa-tile-texto">Agenda, estados y cancelaciones.</span>
+                <span class="spa-tile-flecha">→</span>
+            </div>
         </a>
     </div>
 </div>
+
+@* ===== Galería ===== *@
+<section class="mb-5">
+    <h2 class="mb-4">Nuestras instalaciones</h2>
+    <div class="spa-galeria">
+        <img class="spa-galeria-grande" src="~/img/piscina-noche.webp" alt="Piscina interior iluminada con velas y jacuzzi al fondo" loading="lazy" />
+        <img src="~/img/jacuzzis.webp" alt="Zona de jacuzzis con tumbonas" loading="lazy" />
+        <img src="~/img/sala-masaje.webp" alt="Sala de masaje con vistas a un jardín interior" loading="lazy" />
+        <img src="~/img/cabina-doble.webp" alt="Cabina de tratamientos para dos personas" loading="lazy" />
+        <img src="~/img/aceites.webp" alt="Toallas, piedras calientes y aceites de masaje" loading="lazy" />
+    </div>
+</section>
+
+@* ===== Ubicación ===== *@
+<section class="row g-4 align-items-center">
+    <div class="col-lg-4">
+        <h2 class="mb-3">Dónde estamos</h2>
+        <p class="text-secondary mb-4">Calle de Félix Boix, Madrid.<br />A un paso del Paseo de la Castellana.</p>
+        <a class="btn btn-secondary" target="_blank" rel="noopener"
+           href="https://www.google.com/maps/search/?api=1&query=Calle+de+F%C3%A9lix+Boix+Madrid">Cómo llegar</a>
+    </div>
+    <div class="col-lg-8">
+        <a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Calle+de+F%C3%A9lix+Boix+Madrid">
+            <img class="spa-mapa" src="~/img/mapa.webp" alt="Mapa de la zona: el spa está en la calle de Félix Boix, Madrid" loading="lazy" />
+        </a>
+    </div>
+</section>

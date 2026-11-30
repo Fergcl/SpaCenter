@@ -132,5 +132,18 @@ namespace CentroSpaMVC.Repository
 
             command.ExecuteNonQuery();
         }
+
+        public void Cancelar(int id)
+        {
+            string sql = "UPDATE Reservas SET Estado = 'Cancelada' WHERE Id = @id";
+
+            using SqlConnection connection = new SqlConnection(_cadenaConexion);
+            using SqlCommand command = new SqlCommand(sql, connection);
+
+            command.Parameters.AddWithValue("@id", id);
+
+            connection.Open();
+            command.ExecuteNonQuery();
+        }
     }
 }

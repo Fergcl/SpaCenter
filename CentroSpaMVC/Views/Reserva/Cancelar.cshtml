@@ -1,0 +1,38 @@
+﻿@model Reserva
+
+@{
+    ViewData["Title"] = "Cancelar reserva";
+}
+
+<h1>Cancelar reserva #@Model.Id</h1>
+
+<div class="alert alert-warning">
+    ¿Seguro que quieres cancelar esta reserva? Quedará en el historial con el estado <strong>Cancelada</strong>.
+</div>
+
+<div class="card shadow-sm card-detalle mb-3">
+    <div class="card-header">
+        <h4 class="mb-0">@Model.Experiencia?.Nombre</h4>
+    </div>
+    <div class="card-body">
+        <dl class="row mb-0">
+            <dt class="col-sm-4">Cliente</dt>
+            <dd class="col-sm-8">@Model.Cliente?.Nombre</dd>
+            <dt class="col-sm-4">Fecha</dt>
+            <dd class="col-sm-8">@Model.Fecha.ToString("dd/MM/yyyy")</dd>
+            <dt class="col-sm-4">Hora</dt>
+            <dd class="col-sm-8">@Model.Hora.ToString("HH:mm")</dd>
+            <dt class="col-sm-4">Personas</dt>
+            <dd class="col-sm-8">@Model.NumeroPersonas</dd>
+            <dt class="col-sm-4">Estado actual</dt>
+            <dd class="col-sm-8">@Model.Estado</dd>
+        </dl>
+    </div>
+</div>
+
+<form asp-action="Cancelar">
+    <input type="hidden" asp-for="Id" />
+
+    <button type="submit" class="btn btn-danger">Confirmar cancelación</button>
+    <a asp-action="Index" class="btn btn-secondary">Volver</a>
+</form>

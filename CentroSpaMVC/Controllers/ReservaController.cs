@@ -62,7 +62,7 @@ namespace CentroSpaMVC.Controllers
         [ValidateAntiForgeryToken]
         public IActionResult Create(ReservaFormViewModel vm)
         {
-            // Regla de negocio: no superar el máximo de personas de la experiencia
+            //No superar el máximo de personas de la experiencia
             Experiencia? experiencia = _experienciaRepository.GetExperienciaById(vm.Reserva.ExperienciaId);
 
             if (experiencia is not null && vm.Reserva.NumeroPersonas > experiencia.NumeroMaximoPersonas)
@@ -79,6 +79,32 @@ namespace CentroSpaMVC.Controllers
 
             _reservaRepository.Insert(vm.Reserva);
 
+            return RedirectToAction(nameof(Index));
+        }
+
+        [HttpGet]
+        public IActionResult Cancelar(int id)
+        {
+            Reserva? reserva = _reservaRepository.GetReservaById(id);
+
+            if (reserva is null)
+            {
+                return NotFound();
+            }
+
+            if (reserva.Estado == "Cancelada")
+            {
+                return RedirectToAction(nameof(Details), new { id });
+            }
+
+            return View(reserva);
+        }
+
+        [HttpPost, ActionName("Cancelar")]
+        [ValidateAntiForgeryToken]
+        public IActionResult CancelarConfirmado(int id)
+        {
+            _reservaRepository.Cancelar(id);
             return RedirectToAction(nameof(Index));
         }
 

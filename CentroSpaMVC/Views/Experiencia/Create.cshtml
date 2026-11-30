@@ -1,19 +1,21 @@
 @model Experiencia
 
 @{
-    ViewData["Title"] = "Crear experiencia";
+    ViewData["Title"] = "Nueva experiencia";
 }
-<h1>Crear experiencia</h1>
 
+<h1>Nueva experiencia</h1>
 
-    <form method="post" asp-action="Create">
-    <div asp-validation-summary="ModelOnly" class="text-danger">
-        @* Errores generales (no de un campo concreto)*@
-        </div>
-        <partial name="_FormExperiencia" />
-        <button type="submit" class="btn btn-primary">Crear</button>
-    </form>
-    <a asp-action="Index" class="btn btn-secondary">Volver al listado</a>
+<form asp-action="Create" class="spa-form">
+    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+    <partial name="_FormExperiencia" />
+
+    <div class="d-flex gap-2 mt-4">
+        <button type="submit" class="btn btn-primary">Crear experiencia</button>
+        <a class="btn btn-secondary" asp-action="Index">Cancelar</a>
+    </div>
+</form>
 
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />

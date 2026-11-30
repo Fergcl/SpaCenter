@@ -1,0 +1,20 @@
+@model Reserva
+
+<div class="card card-detalle mb-4">
+    <div class="card-body p-4">
+        <div class="d-flex justify-content-between align-items-start gap-3 mb-3">
+            <h2 class="h4 mb-0">@Model.Experiencia?.Nombre</h2>
+            <partial name="_EstadoReserva" model="Model.Estado" />
+        </div>
+        <dl class="row mb-0">
+            <dt class="col-sm-4">Cliente</dt>
+            <dd class="col-sm-8">@Model.Cliente?.Nombre</dd>
+            <dt class="col-sm-4">Fecha</dt>
+            <dd class="col-sm-8">@Model.Fecha.ToString("dd/MM/yyyy")</dd>
+            <dt class="col-sm-4">Hora</dt>
+            <dd class="col-sm-8">@Model.Hora.ToString("HH:mm")</dd>
+            <dt class="col-sm-4">@Html.DisplayNameFor(m => m.NumeroPersonas)</dt>
+            <dd class="col-sm-8">@Model.NumeroPersonas</dd>
+        </dl>
+    </div>
+</div>

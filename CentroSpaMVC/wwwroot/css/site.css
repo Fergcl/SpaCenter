@@ -4,7 +4,7 @@
     --spa-gris: #707072;
     --spa-gris-claro: #f5f5f5;
     --spa-borde: #e5e5e5;
-    --spa-acento: #5a8f7b;
+    --spa-borde-input: #cacacb;
     /* Variables de Bootstrap: cambiándolas, cambia todo */
     --bs-body-font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
     --bs-body-color: var(--spa-negro);
@@ -81,7 +81,7 @@ h1 {
 .btn-secondary {
     --bs-btn-color: var(--spa-negro);
     --bs-btn-bg: #fff;
-    --bs-btn-border-color: #cacacb;
+    --bs-btn-border-color: var(--spa-borde-input);
     --bs-btn-hover-color: var(--spa-negro);
     --bs-btn-hover-bg: #fff;
     --bs-btn-hover-border-color: var(--spa-negro);
@@ -109,13 +109,17 @@ h1 {
     }
 
 /* ===== 6. Formularios ===== */
+.spa-form {
+    max-width: 560px;
+}
+
 .form-label {
     font-weight: 500;
 }
 
 .form-control, .form-select {
     border-radius: 0.5rem;
-    border-color: #cacacb;
+    border-color: var(--spa-borde-input);
     padding: 0.75rem 1rem;
 }
 
@@ -124,7 +128,7 @@ h1 {
         box-shadow: 0 0 0 1px var(--spa-negro);
     }
 
-/* ===== 7. Tarjetas ===== */
+/* ===== 7. Tarjetas de detalle ===== */
 .card {
     border: none;
     border-radius: 1rem;
@@ -135,18 +139,12 @@ h1 {
     max-width: 600px;
 }
 
-/* ===== 8. Pie ===== */
-.spa-footer {
-    background: var(--spa-negro);
-    color: #fff;
-    padding: 2rem 0;
-    font-size: 0.875rem;
+.card dt {
+    font-weight: 500;
+    color: var(--spa-gris);
 }
 
-    .spa-footer a {
-        color: #fff;
-    }
-
+/* ===== 8. Portada ===== */
 .spa-hero {
     background: var(--spa-gris-claro);
     border-radius: 1.5rem;
@@ -162,11 +160,52 @@ h1 {
         margin-bottom: 2rem;
     }
 
-.spa-form {
-    max-width: 560px;
+.spa-tile {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    height: 100%;
+    padding: 2rem;
+    border: 1px solid var(--spa-borde);
+    border-radius: 1rem;
+    color: var(--spa-negro);
+    text-decoration: none;
+    transition: border-color 0.2s, transform 0.2s;
 }
 
-.card dt {
-    font-weight: 500;
+    .spa-tile:hover {
+        border-color: var(--spa-negro);
+        transform: translateY(-4px);
+    }
+
+.spa-tile-titulo {
+    font-size: 1.5rem;
+    font-weight: 900;
+    text-transform: uppercase;
+}
+
+.spa-tile-texto {
     color: var(--spa-gris);
 }
+
+.spa-tile-flecha {
+    margin-top: auto;
+    font-size: 1.5rem;
+    transition: transform 0.2s;
+}
+
+.spa-tile:hover .spa-tile-flecha {
+    transform: translateX(6px);
+}
+
+/* ===== 9. Pie ===== */
+.spa-footer {
+    background: var(--spa-negro);
+    color: #fff;
+    padding: 2rem 0;
+    font-size: 0.875rem;
+}
+
+    .spa-footer a {
+        color: #fff;
+    }

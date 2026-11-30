@@ -1,56 +1,50 @@
-﻿@model DisponibilidadViewModel
+@model DisponibilidadViewModel
 
 @{
     ViewData["Title"] = "Consultar disponibilidad";
 }
 
-<h1>Consultar disponibilidad</h1>
+<h1>Disponibilidad</h1>
 
-<form asp-action="Disponibilidad" method="get" class="row g-2 mb-4">
+<form asp-action="Disponibilidad" method="get" class="row g-3 align-items-end mb-5">
     <div class="col-md-4">
-        <label class="form-label">Experiencia</label>
+        <label for="ExperienciaId" class="form-label">Experiencia</label>
         <select asp-for="ExperienciaId" asp-items="Model.Experiencias" class="form-select" required>
-            <option value="">-- Selecciona una experiencia --</option>
+            <option value="">Elige una experiencia</option>
         </select>
     </div>
     <div class="col-md-3">
-        <label class="form-label">Fecha</label>
-        <input type="date" name="fecha" value="@Model.Fecha?.ToString("yyyy-MM-dd")" class="form-control" required />
+        <label for="fecha" class="form-label">Fecha</label>
+        <input type="date" id="fecha" name="fecha" value="@Model.Fecha?.ToString("yyyy-MM-dd")" class="form-control" required />
     </div>
     <div class="col-md-2">
-        <label class="form-label">Hora</label>
-        <input type="time" name="hora" value="@Model.Hora?.ToString("HH:mm")" class="form-control" required />
+        <label for="hora" class="form-label">Hora</label>
+        <input type="time" id="hora" name="hora" value="@Model.Hora?.ToString("HH:mm")" class="form-control" required />
     </div>
-    <div class="col-md-3 d-flex align-items-end">
-        <button type="submit" class="btn btn-primary">Consultar</button>
+    <div class="col-md-3">
+        <button type="submit" class="btn btn-primary w-100">Consultar</button>
     </div>
 </form>
 
 @if (Model.HayResultado)
 {
-    <div class="card shadow-sm card-detalle">
-        <div class="card-header">
-            <h4 class="mb-0">@Model.ExperienciaElegida!.Nombre</h4>
-        </div>
-        <div class="card-body">
-            <p class="mb-1">@Model.Fecha?.ToString("dd/MM/yyyy") a las @Model.Hora?.ToString("HH:mm")</p>
-            <dl class="row mb-0">
-                <dt class="col-sm-6">Plazas máximas</dt>
-                <dd class="col-sm-6">@Model.ExperienciaElegida.NumeroMaximoPersonas</dd>
-                <dt class="col-sm-6">Plazas ocupadas</dt>
-                <dd class="col-sm-6">@Model.PlazasOcupadas</dd>
-                <dt class="col-sm-6">Plazas libres</dt>
-                <dd class="col-sm-6">@Model.PlazasLibres</dd>
-            </dl>
-        </div>
-        <div class="card-footer">
+    <div class="card card-detalle">
+        <div class="card-body p-4">
+            <h2 class="h4 mb-1">@Model.ExperienciaElegida!.Nombre</h2>
+            <p class="text-secondary mb-4">@Model.Fecha?.ToString("dd/MM/yyyy") · @Model.Hora?.ToString("HH:mm")</p>
+
+            <div class="d-flex align-items-baseline gap-2 mb-3">
+                <span class="spa-cifra">@Model.PlazasLibres</span>
+                <span>plazas libres de @Model.ExperienciaElegida.NumeroMaximoPersonas</span>
+            </div>
+
             @if (Model.PlazasLibres > 0)
             {
-                <span class="text-success fw-bold">✓ Hay disponibilidad</span>
+                <partial name="_EstadoReserva" model="@("Disponible")" />
             }
             else
             {
-                <span class="text-danger fw-bold">✗ Completo</span>
+                <partial name="_EstadoReserva" model="@("Completo")" />
             }
         </div>
     </div>

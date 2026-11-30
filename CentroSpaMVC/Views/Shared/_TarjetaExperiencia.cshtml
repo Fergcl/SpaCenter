@@ -1,0 +1,20 @@
+﻿@model Experiencia
+
+<div class="card card-detalle mb-4">
+    <div class="card-body p-4">
+        <h2 class="h4 mb-3">@Model.Nombre</h2>
+        <dl class="row mb-0">
+            <dt class="col-sm-5">@Html.DisplayNameFor(m => m.Descripcion)</dt>
+            <dd class="col-sm-7">@(Model.Descripcion ?? "Sin descripción")</dd>
+
+            <dt class="col-sm-5">@Html.DisplayNameFor(m => m.Duracion)</dt>
+            <dd class="col-sm-7">@Model.Duracion min</dd>
+
+            <dt class="col-sm-5">@Html.DisplayNameFor(m => m.Precio)</dt>
+            <dd class="col-sm-7">@Model.Precio.ToString("0.00") €</dd>
+
+            <dt class="col-sm-5">@Html.DisplayNameFor(m => m.NumeroMaximoPersonas)</dt>
+            <dd class="col-sm-7">@Model.NumeroMaximoPersonas</dd>
+        </dl>
+    </div>
+</div>

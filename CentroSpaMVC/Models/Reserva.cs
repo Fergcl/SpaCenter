@@ -24,6 +24,7 @@ namespace CentroSpaMVC.Models
 
         [Required]
         [Range(1, int.MaxValue, ErrorMessage = "Introduce mínimo a una persona.")]
+        [Display(Name = "Personas")]
         public int NumeroPersonas { get; set; }
 
         [Required]

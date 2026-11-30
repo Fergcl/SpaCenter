@@ -1,4 +1,4 @@
-﻿@model ReservaFormViewModel
+@model ReservaFormViewModel
 
 @{
     ViewData["Title"] = "Nueva reserva";
@@ -6,13 +6,15 @@
 
 <h1>Nueva reserva</h1>
 
-<form asp-action="Create">
-    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+<form asp-action="Create" class="spa-form">
+    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
 
     <partial name="_FormReserva" />
 
-    <button type="submit" class="btn btn-primary">Crear reserva</button>
-    <a asp-action="Index" class="btn btn-secondary">Volver al listado</a>
+    <div class="d-flex gap-2 mt-4">
+        <button type="submit" class="btn btn-primary">Crear reserva</button>
+        <a class="btn btn-secondary" asp-action="Index">Cancelar</a>
+    </div>
 </form>
 
 @section Scripts {

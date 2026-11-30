@@ -2,9 +2,35 @@
     ViewData["Title"] = "Inicio";
 }
 
-<section class="spa-hero">
+<section class="spa-hero mb-5">
     <h1>Desconecta.<br />Nosotros nos encargamos.</h1>
     <p class="lead">Gestiona clientes, experiencias y reservas del Spa Relax Center.</p>
-    <a class="btn btn-primary btn-lg" asp-controller="Reserva" asp-action="Create">Nueva reserva</a>
-    <a class="btn btn-secondary btn-lg" asp-controller="Reserva" asp-action="Disponibilidad">Ver disponibilidad</a>
+    <div class="d-flex flex-wrap gap-2">
+        <a class="btn btn-primary btn-lg" asp-controller="Reserva" asp-action="Create">Nueva reserva</a>
+        <a class="btn btn-secondary btn-lg" asp-controller="Reserva" asp-action="Disponibilidad">Ver disponibilidad</a>
+    </div>
 </section>
+
+<div class="row g-4">
+    <div class="col-md-4">
+        <a class="spa-tile" asp-controller="Cliente" asp-action="Index">
+            <span class="spa-tile-titulo">Clientes</span>
+            <span class="spa-tile-texto">Altas, datos de contacto e historial.</span>
+            <span class="spa-tile-flecha">→</span>
+        </a>
+    </div>
+    <div class="col-md-4">
+        <a class="spa-tile" asp-controller="Experiencia" asp-action="Index">
+            <span class="spa-tile-titulo">Experiencias</span>
+            <span class="spa-tile-texto">Masajes, circuitos y tratamientos.</span>
+            <span class="spa-tile-flecha">→</span>
+        </a>
+    </div>
+    <div class="col-md-4">
+        <a class="spa-tile" asp-controller="Reserva" asp-action="Index">
+            <span class="spa-tile-titulo">Reservas</span>
+            <span class="spa-tile-texto">Agenda, estados y cancelaciones.</span>
+            <span class="spa-tile-flecha">→</span>
+        </a>
+    </div>
+</div>

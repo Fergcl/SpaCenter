@@ -3,7 +3,11 @@ using CentroSpaMVC.Repository;
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
-builder.Services.AddControllersWithViews();
+builder.Services.AddControllersWithViews(options =>
+{
+    options.ModelBindingMessageProvider.SetValueMustBeANumberAccessor(
+        campo => $"El campo {campo} debe ser un número.");
+});
 builder.Services.AddScoped<ClienteRepository>();
 builder.Services.AddScoped<ExperienciaRepository>();
 builder.Services.AddScoped<ReservaRepository>();

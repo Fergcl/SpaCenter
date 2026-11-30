@@ -1,26 +1,29 @@
-﻿@model ReservaFormViewModel
+@model ReservaFormViewModel
 
 @{
     ViewData["Title"] = "Editar reserva";
 }
 
-<h1>Editar reserva #@Model.Reserva.Id</h1>
+<h1>Editar reserva</h1>
 
-<form asp-action="Edit">
-    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+<form asp-action="Edit" class="spa-form">
+    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
 
     <input type="hidden" asp-for="Reserva.Id" />
 
     <partial name="_FormReserva" />
 
+    @* El estado solo se elige al editar: por eso va aquí y no en la partial *@
     <div class="mb-3">
         <label asp-for="Reserva.Estado" class="form-label"></label>
         <select asp-for="Reserva.Estado" asp-items="Model.Estados" class="form-select"></select>
         <span asp-validation-for="Reserva.Estado" class="text-danger"></span>
     </div>
 
-    <button type="submit" class="btn btn-primary">Guardar cambios</button>
-    <a asp-action="Index" class="btn btn-secondary">Volver al listado</a>
+    <div class="d-flex gap-2 mt-4">
+        <button type="submit" class="btn btn-primary">Guardar cambios</button>
+        <a class="btn btn-secondary" asp-action="Details" asp-route-id="@Model.Reserva.Id">Cancelar</a>
+    </div>
 </form>
 
 @section Scripts {

@@ -1,0 +1,4 @@
+@model string
+
+@* Etiqueta de color según el estado. Genera clases como estado-pendiente (ver site.css, sección 10) *@
+<span class="estado estado-@Model.ToLower()">@Model</span>

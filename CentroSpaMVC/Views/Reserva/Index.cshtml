@@ -1,15 +1,17 @@
-﻿@model List<Reserva>
+@model List<Reserva>
 
 @{
-	ViewData["Title"] = "Listado de reservas";
+    ViewData["Title"] = "Reservas";
 }
-<h1>Listado de reservas</h1>
 
-<a class="btn btn-primary mb-3" asp-action="Create">Nueva reserva</a>
+<div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
+    <h1 class="mb-0">Reservas</h1>
+    <a class="btn btn-primary" asp-action="Create">Nueva reserva</a>
+</div>
 
 @if (!Model.Any())
 {
-    <p>No hay reservas</p>
+    <p class="text-secondary">Todavía no hay reservas.</p>
 }
 else
 {

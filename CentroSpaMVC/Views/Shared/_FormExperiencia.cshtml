@@ -1,31 +1,40 @@
 ﻿@model Experiencia
 
 <div class="mb-3">
-    <label asp-for="Nombre" class="form-label"></label> @* Se puede no poner el nombre del campo, ya que asp-for lo pone *@
+    <label asp-for="Nombre" class="form-label"></label>
     <input asp-for="Nombre" class="form-control" />
     <span asp-validation-for="Nombre" class="text-danger"></span>
 </div>
 
 <div class="mb-3">
-    <label asp-for="Descripcion" class="form-label">Descripcion</label>
-    <input asp-for="Descripcion" class="form-control" />
+    <label asp-for="Descripcion" class="form-label"></label>
+    <textarea asp-for="Descripcion" class="form-control" rows="3"></textarea>
     <span asp-validation-for="Descripcion" class="text-danger"></span>
 </div>
 
-<div class="mb-3">
-    <label asp-for="Duracion" class="form-label"></label>
-    <input asp-for="Duracion" class="form-control" />
-    <span asp-validation-for="Duracion" class="text-danger"></span>
-</div>
+<div class="row g-3 mb-3">
+    <div class="col-sm-4">
+        <label asp-for="Duracion" class="form-label"></label>
+        <div class="input-group">
+            <input asp-for="Duracion" class="form-control" />
+            <span class="input-group-text">min</span>
+        </div>
+        <span asp-validation-for="Duracion" class="text-danger"></span>
+    </div>
 
-<div class="mb-3">
-    <label asp-for="Precio" class="form-label"></label>
-    <input asp-for="Precio" class="form-control" />
-    <span asp-validation-for="Precio" class="text-danger"></span>
-</div>
+    <div class="col-sm-4">
+        <label asp-for="Precio" class="form-label"></label>
+        <div class="input-group">
+            <input asp-for="Precio" class="form-control" inputmode="decimal"
+                   pattern="\d+(,\d{1,2})?"
+                   title="Usa coma para los decimales, por ejemplo 45,50" />
+        </div>
+        <span asp-validation-for="Precio" class="text-danger"></span>
+    </div>
 
-<div class="mb-3">
-    <label asp-for="NumeroMaximoPersonas" class="form-label"></label>
-    <input asp-for="NumeroMaximoPersonas" class="form-control" />
-    <span asp-validation-for="NumeroMaximoPersonas" class="text-danger"></span>
+    <div class="col-sm-4">
+        <label asp-for="NumeroMaximoPersonas" class="form-label"></label>
+        <input asp-for="NumeroMaximoPersonas" class="form-control" />
+        <span asp-validation-for="NumeroMaximoPersonas" class="text-danger"></span>
+    </div>
 </div>

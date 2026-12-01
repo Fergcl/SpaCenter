@@ -36,6 +36,31 @@ namespace CentroSpaMVC.Repository
             };
         }
 
+        public int GetPlazasOcupadas(int experienciaId, DateOnly fecha, TimeOnly hora, int reservaIdExcluida = 0)
+        {
+            string sql = """
+        SELECT ISNULL(SUM(NumeroPersonas), 0)
+        FROM Reservas
+        WHERE ExperienciaId = @experienciaId
+          AND Fecha = @fecha
+          AND Hora = @hora
+          AND Estado <> 'Cancelada'
+          AND Id <> @reservaIdExcluida
+        """;
+
+            using SqlConnection connection = new SqlConnection(_cadenaConexion);
+            using SqlCommand command = new SqlCommand(sql, connection);
+
+            command.Parameters.AddWithValue("@experienciaId", experienciaId);
+            command.Parameters.AddWithValue("@fecha", fecha.ToDateTime(TimeOnly.MinValue));
+            command.Parameters.AddWithValue("@hora", hora.ToTimeSpan());
+            command.Parameters.AddWithValue("@reservaIdExcluida", reservaIdExcluida);
+
+            connection.Open();
+
+            return (int)command.ExecuteScalar()!;
+        }
+
         //Obtener listado de reservas
         public List<Reserva> GetReservas()
         {
@@ -158,31 +183,6 @@ namespace CentroSpaMVC.Repository
                 listaReservas.Add(MapearReserva(reader));
             }
             return listaReservas;
-        }
-
-        public int GetPlazasOcupadas(int experienciaId, DateOnly fecha, TimeOnly hora, int reservaIdExcluida = 0)
-        {
-            string sql = """
-        SELECT ISNULL(SUM(NumeroPersonas), 0)
-        FROM Reservas
-        WHERE ExperienciaId = @experienciaId
-          AND Fecha = @fecha
-          AND Hora = @hora
-          AND Estado <> 'Cancelada'
-          AND Id <> @reservaIdExcluida
-        """;
-
-            using SqlConnection connection = new SqlConnection(_cadenaConexion);
-            using SqlCommand command = new SqlCommand(sql, connection);
-
-            command.Parameters.AddWithValue("@experienciaId", experienciaId);
-            command.Parameters.AddWithValue("@fecha", fecha.ToDateTime(TimeOnly.MinValue));
-            command.Parameters.AddWithValue("@hora", hora.ToTimeSpan());
-            command.Parameters.AddWithValue("@reservaIdExcluida", reservaIdExcluida);
-
-            connection.Open();
-
-            return (int)command.ExecuteScalar()!;
         }
 
         public void Update(Reserva reserva)

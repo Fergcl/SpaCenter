@@ -51,6 +51,7 @@ namespace CentroSpaMVC.Controllers
             {
                 return View(cliente); //si no es valido, vuelve al formulario con los datos que tenía
             }
+
             //Caprutrar el error de que el email es unique
             try
             {

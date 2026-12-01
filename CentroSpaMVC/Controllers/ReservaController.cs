@@ -25,15 +25,14 @@ namespace CentroSpaMVC.Controllers
             Experiencia? experiencia = _experienciaRepository.GetExperienciaById(reserva.ExperienciaId);
 
             if (experiencia is null)
-                return;   // el [Range] de ExperienciaId ya avisa si no se ha elegido
+                return;   //el [Range] de ExperienciaId ya avisa si no se ha elegido
 
-            // Una reserva cancelada no ocupa plazas
+            //Una reserva cancelada no ocupa plazas
             if (reserva.Estado == "Cancelada")
                 return;
 
-            // Plazas ya ocupadas a esa hora, sin contar esta reserva (en Create, Id = 0)
-            int ocupadas = _reservaRepository.GetPlazasOcupadas(
-                reserva.ExperienciaId, reserva.Fecha, reserva.Hora, reserva.Id);
+            //Plazas ya ocupadas a esa hora, sin contar esta reserva (en Create, Id = 0)
+            int ocupadas = _reservaRepository.GetPlazasOcupadas(reserva.ExperienciaId, reserva.Fecha, reserva.Hora, reserva.Id);
 
             int libres = experiencia.NumeroMaximoPersonas - ocupadas;
 

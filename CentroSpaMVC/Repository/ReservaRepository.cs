@@ -9,7 +9,7 @@ namespace CentroSpaMVC.Repository
 
         public ReservaRepository(IConfiguration configuration)
         {
-            _cadenaConexion = configuration.GetConnectionString("ConexionSpa")!; //! significa que no saque la advertencia de null.
+            _cadenaConexion = configuration.GetConnectionString("ConexionSpaCasa")!; //! significa que no saque la advertencia de null.
         }
 
         private static Reserva MapearReserva(SqlDataReader reader)
@@ -211,6 +211,37 @@ namespace CentroSpaMVC.Repository
 
             connection.Open();
             command.ExecuteNonQuery();
+        }
+
+        public List<Reserva> GetReservasPorCliente(int clienteId)
+        {
+            List<Reserva> listaReservas = new();
+
+            string sql = """
+        SELECT r.Id, r.ClienteId, c.Nombre AS NombreCliente,
+               r.ExperienciaId, e.Nombre AS NombreExperiencia,
+               r.Fecha, r.Hora, r.NumeroPersonas, r.Estado
+        FROM Reservas r
+        INNER JOIN Clientes c     ON r.ClienteId = c.Id
+        INNER JOIN Experiencias e ON r.ExperienciaId = e.Id
+        WHERE r.ClienteId = @clienteId
+        ORDER BY r.Fecha, r.Hora
+        """;
+
+            using SqlConnection connection = new SqlConnection(_cadenaConexion);
+            using SqlCommand command = new SqlCommand(sql, connection);
+
+            command.Parameters.AddWithValue("@clienteId", clienteId);
+
+            connection.Open();
+
+            using SqlDataReader reader = command.ExecuteReader();
+
+            while (reader.Read())
+            {
+                listaReservas.Add(MapearReserva(reader));
+            }
+            return listaReservas;
         }
 
     }

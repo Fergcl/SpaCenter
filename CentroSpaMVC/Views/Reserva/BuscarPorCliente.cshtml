@@ -1,0 +1,32 @@
+﻿@model ReservaBusquedaViewModel
+
+@{
+    ViewData["Title"] = "Buscar reservas por cliente";
+}
+
+<h1>Buscar reservas por cliente</h1>
+
+<form asp-action="BuscarPorCliente" method="get" class="row g-2 mb-4">
+    <div class="col-auto">
+        <select asp-for="ClienteId" asp-items="Model.Clientes" class="form-select">
+            <option value="">-- Selecciona un cliente --</option>
+        </select>
+    </div>
+    <div class="col-auto">
+        <button type="submit" class="btn btn-primary">Buscar</button>
+    </div>
+</form>
+
+@if (Model.ClienteId.HasValue)
+{
+    @if (!Model.Reservas.Any())
+    {
+        <div class="alert alert-info">Este cliente no tiene reservas.</div>
+    }
+    else
+    {
+        <partial name="_TablaReservas" model="Model.Reservas" />
+    }
+}
+
+<a asp-action="Index" class="btn btn-secondary">Volver al listado</a>

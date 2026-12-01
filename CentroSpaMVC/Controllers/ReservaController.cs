@@ -190,5 +190,23 @@ namespace CentroSpaMVC.Controllers
             return RedirectToAction(nameof(Index));
         }
 
+        [HttpGet]
+        public IActionResult BuscarPorCliente(int? clienteId)
+        {
+            ReservaBusquedaViewModel vm = new()
+            {
+                ClienteId = clienteId,
+                Clientes = _clienteRepository.GetClientes()
+                    .Select(c => new SelectListItem(c.Nombre, c.Id.ToString()))
+            };
+
+            if (clienteId.HasValue)
+            {
+                vm.Reservas = _reservaRepository.GetReservasPorCliente(clienteId.Value);
+            }
+
+            return View(vm);
+        }
+
     }
 }

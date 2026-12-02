@@ -78,6 +78,35 @@ erDiagram
     }
 ```
 
+## Configuración de la conexión
+
+1. Ejecuta el script de la carpeta `DataBase` en tu SQL Server para crear la base de datos
+   `SPARelaxCenter` y sus tablas.
+
+2. La cadena de conexión está en `appsettings.json`, con el nombre `ConexionSpaCasa`.
+   Apunta a **LocalDB**, que se instala con Visual Studio, y usa la autenticación de Windows,
+   así que no contiene usuario ni contraseña:
+
+        Data Source=(localdb)\MSSQLLocalDB;Integrated Security=True;Initial Catalog=SPARelaxCenter;...
+
+   Si usas otro servidor, no edites `appsettings.json`: guarda tu cadena con *User Secrets*
+   (clic derecho en el proyecto → **Administrar secretos de usuario**), con el mismo nombre:
+
+        {
+          "ConnectionStrings": {
+            "ConexionSpaCasa": "TU_CADENA_DE_CONEXION"
+          }
+        }
+
+   En producción, usa la variable de entorno `ConnectionStrings__ConexionSpaCasa`.
+
+3. Ejecuta el proyecto con **F5** en Visual Studio o con `dotnet run`.
+
+> **Nota sobre el historial del repositorio:** en commits antiguos, `appsettings.json` contenía
+> una cadena de conexión con usuario y contraseña de un servidor SQL Server del aula
+> (`T24W07`). Ese servidor ya no existe y esas credenciales no son válidas. La configuración
+> actual no incluye ninguna contraseña.
+
 ## Diagrama de clases
 ```mermaid
 

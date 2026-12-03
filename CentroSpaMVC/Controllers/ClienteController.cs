@@ -2,9 +2,11 @@
 using CentroSpaMVC.Repository;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Data.SqlClient;
+using CentroSpaMVC.Filters;
 
 namespace CentroSpaMVC.Controllers
 {
+    [RequiereLogin]
     public class ClienteController : Controller
     {
         private readonly ClienteRepository _clienteRepository;
@@ -13,6 +15,8 @@ namespace CentroSpaMVC.Controllers
         {
             _clienteRepository = clienteRepository;
         }
+
+        private bool EsAdmin() => HttpContext.Session.GetString(ClavesSesion.Rol) == "Admin";
 
         //Listado de clientes. Index por defecto. Desde aquí, se realizan las demás acciones con botones.
         [HttpGet]
@@ -107,6 +111,12 @@ namespace CentroSpaMVC.Controllers
         [HttpGet]
         public IActionResult Delete(int id)
         {
+            if (!EsAdmin())
+            {
+                TempData["Error"] = "Solo un administrador puede eliminar clientes.";
+                return RedirectToAction(nameof(Index));
+            }
+
             Cliente? cliente = _clienteRepository.GetClienteById(id);
 
             if (cliente is null)
@@ -121,6 +131,11 @@ namespace CentroSpaMVC.Controllers
         [ValidateAntiForgeryToken]
         public IActionResult DeleteConfirmed(int id)
         {
+            if (!EsAdmin())
+            {
+                TempData["Error"] = "Solo un administrador puede eliminar clientes.";
+                return RedirectToAction(nameof(Index));
+            }
             try
             {
                 _clienteRepository.Delete(id);

@@ -11,6 +11,8 @@ builder.Services.AddControllersWithViews(options =>
 builder.Services.AddScoped<ClienteRepository>();
 builder.Services.AddScoped<ExperienciaRepository>();
 builder.Services.AddScoped<ReservaRepository>();
+builder.Services.AddDistributedMemoryCache();
+builder.Services.AddSession();
 
 var app = builder.Build();
 
@@ -24,6 +26,7 @@ if (!app.Environment.IsDevelopment())
 
 app.UseHttpsRedirection();
 app.UseRouting();
+app.UseSession();
 
 app.UseAuthorization();
 

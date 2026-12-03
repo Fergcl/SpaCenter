@@ -10,7 +10,7 @@ namespace CentroSpaMVC.Repository
 
         public ClienteRepository(IConfiguration configuration)
         {
-            _cadenaConexion = configuration.GetConnectionString("ConexionSpaCasa")!; //! significa que no saque la advertencia de null.
+            _cadenaConexion = configuration.GetConnectionString("ConexionSpa")!; //! significa que no saque la advertencia de null.
         }
 
         public List<Cliente> GetClientes()
@@ -56,18 +56,15 @@ namespace CentroSpaMVC.Repository
 
             using SqlDataReader reader = command.ExecuteReader();
 
-            Cliente cliente = new Cliente();
-
             if (reader.Read())
             {
-                cliente = new Cliente
+                return new Cliente
                 {
                     Id = reader.GetInt32(reader.GetOrdinal("Id")),
                     Nombre = reader.GetString(reader.GetOrdinal("Nombre")),
                     Telefono = reader.GetString(reader.GetOrdinal("Telefono")),
                     Email = reader.GetString(reader.GetOrdinal("Email")),
                 };
-                return cliente;
             }
             return null;
         }

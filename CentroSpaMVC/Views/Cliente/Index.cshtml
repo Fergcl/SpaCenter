@@ -35,7 +35,10 @@ else
                         <td class="text-end text-nowrap">
                             <a class="btn btn-sm btn-secondary" asp-action="Details" asp-route-id="@cliente.Id">Ver</a>
                             <a class="btn btn-sm btn-secondary" asp-action="Edit" asp-route-id="@cliente.Id">Editar</a>
-                            <a class="btn btn-sm btn-outline-danger" asp-action="Delete" asp-route-id="@cliente.Id">Eliminar</a>
+                            @if (Context.Session.GetString(ClavesSesion.Rol) == "Admin")
+                            {
+                                <a class="btn btn-sm btn-outline-danger" asp-action="Delete" asp-route-id="@cliente.Id">Eliminar</a>
+                            }
                         </td>
                     </tr>
                 }

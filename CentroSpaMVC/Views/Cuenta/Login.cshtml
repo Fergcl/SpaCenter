@@ -1,0 +1,24 @@
+﻿@{
+    ViewData["Title"] = "Entrar";
+}
+
+<h1>Entrar</h1>
+
+<form asp-action="Login" class="spa-form">
+    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+    <div class="mb-3">
+        <label for="nombre" class="form-label">Nombre</label>
+        <input id="nombre" name="nombre" class="form-control" required />
+    </div>
+
+    <div class="mb-3">
+        <label for="rol" class="form-label">Rol</label>
+        <select id="rol" name="rol" class="form-select">
+            <option value="Recepcion">Recepción</option>
+            <option value="Admin">Administrador</option>
+        </select>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Entrar</button>
+</form>

@@ -9,7 +9,7 @@ namespace CentroSpaMVC.Repository
 
         public ReservaRepository(IConfiguration configuration)
         {
-            _cadenaConexion = configuration.GetConnectionString("ConexionSpaCasa")!; //! significa que no saque la advertencia de null.
+            _cadenaConexion = configuration.GetConnectionString("ConexionSpa")!; //! significa que no saque la advertencia de null.
         }
 
         private static Reserva MapearReserva(SqlDataReader reader)

@@ -1,11 +1,13 @@
 ﻿using CentroSpaMVC.Models;
-using CentroSpaMVC.Models.ViewModels;
 using CentroSpaMVC.Repository;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Data.SqlClient;
+using CentroSpaMVC.Filters;
+
 
 namespace CentroSpaMVC.Controllers
 {
+    [RequiereLogin]
     public class ExperienciaController : Controller
     {
         private readonly ExperienciaRepository _experienciaRepository;
@@ -17,6 +19,8 @@ namespace CentroSpaMVC.Controllers
             _experienciaRepository = experienciaRepository;
             _reservaRepository = reservaRepository;
         }
+
+        private bool EsAdmin() => HttpContext.Session.GetString(ClavesSesion.Rol) == "Admin";
 
         //Listado de experiencias. Index por defecto. Desde aquí, se realizan las demás acciones con botones.
         [HttpGet]
@@ -96,6 +100,11 @@ namespace CentroSpaMVC.Controllers
         [HttpGet]
         public IActionResult Delete(int id)
         {
+            if (!EsAdmin())
+            {
+                TempData["Error"] = "Solo un administrador puede eliminar clientes.";
+                return RedirectToAction(nameof(Index));
+            }
             Experiencia? experiencia = _experienciaRepository.GetExperienciaById(id);
 
             if (experiencia is null)
@@ -110,6 +119,11 @@ namespace CentroSpaMVC.Controllers
         [ValidateAntiForgeryToken]
         public IActionResult DeleteConfirmed(int id)
         {
+            if (!EsAdmin())
+            {
+                TempData["Error"] = "Solo un administrador puede eliminar clientes.";
+                return RedirectToAction(nameof(Index));
+            }
             try
             {
                 _experienciaRepository.Delete(id);

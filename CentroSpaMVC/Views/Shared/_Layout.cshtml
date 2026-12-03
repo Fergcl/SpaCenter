@@ -42,6 +42,22 @@
                             <a class="nav-link" asp-controller="Reserva" asp-action="Disponibilidad">Consultar disponibilidad</a>
                         </li>
                     </ul>
+                    @{
+                        var nombreUsuario = Context.Session.GetString(ClavesSesion.Nombre);
+                    }
+                    @if (nombreUsuario is null)
+                    {
+                        <a class="btn btn-sm btn-secondary" asp-controller="Cuenta" asp-action="Login">Entrar</a>
+                    }
+                    else
+                    {
+                        <div class="d-flex align-items-center gap-2">
+                            <span>Hola, <strong>@nombreUsuario</strong></span>
+                            <form asp-controller="Cuenta" asp-action="Logout" class="m-0">
+                                <button type="submit" class="btn btn-sm btn-secondary">Salir</button>
+                            </form>
+                        </div>
+                    }
                 </div>
             </div>
         </nav>

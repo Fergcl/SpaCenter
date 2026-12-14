@@ -1,5 +1,5 @@
 -- 1. Crear la base de datos si no existe
-IF NOT EXISTS (SELECT * FROM sys.databases WHERE name = 'CentroSpaDB')
+IF NOT EXISTS (SELECT * FROM sys.databases WHERE name = 'SPARelaxCenter')
 BEGIN
     CREATE DATABASE SPARelaxCenter;
 END

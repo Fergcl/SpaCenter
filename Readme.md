@@ -1,53 +1,61 @@
-# Ejercicio SpaMVC C# ASP.NET MVC
+# Spa Relax Center — Gestión de reservas
 
-## Introducción 
+Aplicación web en **ASP.NET Core MVC (.NET 10)** para gestionar las reservas de un centro spa: clientes, experiencias (circuitos de aguas, masajes, tratamientos faciales, rituales de aromaterapia…) y reservas, con control de aforo y acceso por roles.
 
-Un centro SPA llamado SPA RELAX CENTER quiere desarrollar una aplicación web para gestionar las reservas de experiencias y tratamientos que realizan sus clientes. 
+Proyecto desarrollado en el curso **Desarrollo Web Full Stack con C# y .NET** de Tajamar.
 
-El centro ofrece diferentes servicios como:
-- Circuitos de aguas
-- Masajes relajantes
-- Tratamientos faciales
-- Tituales de aromaterapia
+![C#](https://img.shields.io/badge/C%23-239120?style=flat&logo=c-sharp&logoColor=white)
+![ASP.NET Core MVC](https://img.shields.io/badge/ASP.NET%20Core%20MVC-512BD4?style=flat&logo=dotnet&logoColor=white)
+![SQL Server](https://img.shields.io/badge/SQL%20Server-CC2927?style=flat&logo=microsoft-sql-server&logoColor=white)
+![Bootstrap](https://img.shields.io/badge/Bootstrap-7952B3?style=flat&logo=bootstrap&logoColor=white)
 
-La aplicación deberá permitir realizar operaciones de:
-- Consulta de registros
-- Creación de registros
-- Modificación de registros
-- Eliminación de registros
+<!-- Añade 2-3 capturas: guárdalas en docs/ y descomenta estas líneas
+![Página de inicio](docs/inicio.png)
+![Listado de reservas](docs/reservas.png)
+![Consulta de disponibilidad](docs/disponibilidad.png)
+-->
 
-Mediante una interfaz web. 
+## Funcionalidades
 
+- **Clientes y experiencias:** alta, consulta, edición y borrado (CRUD).
+- **Reservas:** crear, modificar, consultar el detalle y cancelar. Estados: *Pendiente*, *Confirmada*, *Cancelada* y *Completada*.
+- **Control de aforo:** al reservar se comprueban las plazas ya ocupadas en esa experiencia, fecha y hora, sin superar el máximo de personas.
+- **Consulta de disponibilidad** por experiencia, fecha y hora.
+- **Búsqueda de reservas por cliente.**
+- **Inicio de sesión con roles** (*Admin* y *Recepción*) guardado en `Session`. Solo *Admin* puede eliminar registros.
+- **Mensajes de confirmación y de error** tras cada operación (`TempData`).
+- Diseño adaptable con Bootstrap.
 
-## Diseño de la interfaz web
+> El inicio de sesión es una **simulación para practicar** `Session` y los filtros de acción: se elige nombre y rol, sin contraseña. Una aplicación real usaría ASP.NET Core Identity.
 
-- La aplicación deberá disponer de un diseño sencillo, intuitivo y adaptado a la temática de un centro SPA.
-- Se utilizará Bootstrap para mejorar la presentación visual.
-- La página principal deberá mostrar el nombre del centro: SPA RELAX CENTER.
+## Aspectos técnicos
 
-### El menú de navegación deberá permitir acceder a las siguientes secciones:
+- **Patrón MVC** con una **capa de repositorios** (`ClienteRepository`, `ExperienciaRepository`, `ReservaRepository`) registrada por inyección de dependencias.
+- **Acceso a datos con ADO.NET** (`Microsoft.Data.SqlClient`) y **consultas parametrizadas** para evitar inyección SQL.
+- **Filtro de acción propio** `[RequiereLogin]`: redirige al login si no hay sesión y respeta `[AllowAnonymous]`.
+- **ViewModels** para formularios y búsquedas (`ReservaFormViewModel`, `DisponibilidadViewModel`, `ReservaBusquedaViewModel`).
+- **Vistas parciales** reutilizables (tarjetas, tablas, formularios, mensajes).
+- Validación en servidor y cliente (jQuery Validation), con mensajes en español.
+- Protección CSRF con `[ValidateAntiForgeryToken]` en todos los POST.
+- Tipos `DateOnly` y `TimeOnly` para la fecha y la hora de las reservas.
 
-- Inicio
-- Clientes
-- Experiencias
-- Reservas
-- Consultar disponibilidad
+## Estructura
 
-#### Los listados deberán mostrarse mediante tablas HTML.
-#### Las operaciones de creación y modificación mediante formularios.
-#### Se deberán mostrar mensajes informativos cuando una operación se realice correctamente o cuando se produzca algún error.
+```
+CentroSpaMVC/
+├── BBDD/          Script.sql (base de datos, tablas y datos de ejemplo)
+├── Controllers/   Home, Cuenta, Cliente, Experiencia, Reserva
+├── Filters/       RequiereLoginAttribute
+├── Models/        Entidades y ViewModels
+├── Repository/    Acceso a datos con ADO.NET
+├── Views/         Vistas Razor y parciales
+└── wwwroot/       CSS, JS, imágenes
+```
 
-## Diseño de la base de datos
-** En la carpeta DataBase está el script para crear la BBDD y la tabla **
-
-Se deberá crear una base de datos llamada: SPARelaxCenter
-
-Como mínimo, deberá contener las siguientes tablas:
+## Base de datos
 
 ```mermaid
-
 erDiagram
-
     Clientes ||--o{ Reservas : "realiza"
     Experiencias ||--o{ Reservas : "incluye"
 
@@ -55,14 +63,14 @@ erDiagram
         INT Id PK "Identity"
         NVARCHAR(100) Nombre "NOT NULL"
         NVARCHAR(15) Telefono "NOT NULL"
-        NVARCHAR(100) Email "NOT NULL"
+        NVARCHAR(100) Email "NOT NULL, UNIQUE"
     }
 
     Experiencias {
         INT Id PK "Identity"
         NVARCHAR(100) Nombre "NOT NULL"
         NVARCHAR(500) Descripcion "NULL"
-        INT Duracion "NOT NULL"
+        INT Duracion "NOT NULL (minutos)"
         DECIMAL(10_2) Precio "NOT NULL"
         INT NumeroMaximoPersonas "NOT NULL"
     }
@@ -78,38 +86,9 @@ erDiagram
     }
 ```
 
-## Configuración de la conexión
-
-1. Ejecuta el script de la carpeta `DataBase` en tu SQL Server para crear la base de datos
-   `SPARelaxCenter` y sus tablas.
-
-2. La cadena de conexión está en `appsettings.json`, con el nombre `ConexionSpaCasa`.
-   Apunta a **LocalDB**, que se instala con Visual Studio, y usa la autenticación de Windows,
-   así que no contiene usuario ni contraseña:
-
-        Data Source=(localdb)\MSSQLLocalDB;Integrated Security=True;Initial Catalog=SPARelaxCenter;...
-
-   Si usas otro servidor, no edites `appsettings.json`: guarda tu cadena con *User Secrets*
-   (clic derecho en el proyecto → **Administrar secretos de usuario**), con el mismo nombre:
-
-        {
-          "ConnectionStrings": {
-            "ConexionSpaCasa": "TU_CADENA_DE_CONEXION"
-          }
-        }
-
-   En producción, usa la variable de entorno `ConnectionStrings__ConexionSpaCasa`.
-
-3. Ejecuta el proyecto con **F5** en Visual Studio o con `dotnet run`.
-
-> **Nota sobre el historial del repositorio:** en commits antiguos, `appsettings.json` contenía
-> una cadena de conexión con usuario y contraseña de un servidor SQL Server del aula
-> (`T24W07`). Ese servidor ya no existe y esas credenciales no son válidas. La configuración
-> actual no incluye ninguna contraseña.
-
 ## Diagrama de clases
-```mermaid
 
+```mermaid
 classDiagram
     class Cliente {
         +int Id
@@ -145,12 +124,31 @@ classDiagram
     Experiencia "1" -- "0..*" Reserva : tiene
 ```
 
-## Requisitos
+## Cómo ejecutarlo
 
-- Mostrar todas las reservas.
-- Consultar los detalles de una reserva.
-- Crear una nueva reserva.
-- Modificar una reserva.
-- Cancelar una reserva.
-- Buscar reservas por cliente.
-- Consultar las reservas de una experiencia.
+**Requisitos:** .NET 10 SDK y SQL Server (vale **LocalDB**, que se instala con Visual Studio).
+
+1. Ejecuta `CentroSpaMVC/BBDD/Script.sql` en tu SQL Server. Crea la base de datos `SPARelaxCenter`, sus tablas y datos de ejemplo.
+2. La cadena de conexión está en `appsettings.json` con el nombre `ConexionSpa`. Apunta a LocalDB con autenticación de Windows, sin usuario ni contraseña.  
+   Si usas otro servidor, no edites `appsettings.json`: guarda tu cadena con **User Secrets** (clic derecho en el proyecto → *Administrar secretos de usuario*) con el mismo nombre:
+   ```json
+   {
+     "ConnectionStrings": {
+       "ConexionSpa": "TU_CADENA_DE_CONEXION"
+     }
+   }
+   ```
+   En producción, usa la variable de entorno `ConnectionStrings__ConexionSpa`.
+3. Ejecuta con **F5** en Visual Studio o con:
+   ```bash
+   cd CentroSpaMVC
+   dotnet run
+   ```
+4. Abre `https://localhost:7194` e inicia sesión eligiendo un nombre y un rol.
+
+## Posibles mejoras
+
+- Sustituir ADO.NET por **Entity Framework Core**.
+- Autenticación real con **ASP.NET Core Identity** y `[Authorize(Roles = "...")]`.
+- Pasar los estados de la reserva a un `enum`.
+- Tests unitarios de la lógica de aforo.
